@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Theme tokens: forest green, antique gold, ivory ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #fbf8f1;
+  --bg-alt: #f4eedf;
+  --surface: #ffffff;
+  --ink: #12241d;
+  --muted: #55635c;
+  --line: #e4dac3;
+  --brand: #0a4a37;
+  --on-brand: #fbf8f1;
+  --accent: #7a5c10;
+  --success: #0f6b4f;
+  --card-shadow: 0 20px 50px -24px rgb(6 53 40 / 0.28);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #04261c;
+  --bg-alt: #073124;
+  --surface: #0b3d2e;
+  --ink: #f5efe2;
+  --muted: #b9c7bf;
+  --line: #1d5642;
+  --brand: #d9b44a;
+  --on-brand: #04261c;
+  --accent: #e9cf8a;
+  --success: #86e0b9;
+  --card-shadow: 0 20px 50px -24px rgb(0 0 0 / 0.6);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+
+  --shadow-card: var(--card-shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-forest-950: #04261c;
+  --color-forest-900: #063528;
+  --color-forest-800: #0a4a37;
+  --color-forest-700: #0f5c45;
+  --color-forest-600: #177457;
+  --color-forest-400: #7fd9b0;
+
+  --color-gold-100: #f8edcc;
+  --color-gold-200: #f3e3b3;
+  --color-gold-300: #e9cf8a;
+  --color-gold-400: #d9b44a;
+  --color-gold-500: #c39a2e;
+  --color-gold-600: #a67f1e;
+  --color-gold-700: #7a5c10;
+
+  --color-ivory-50: #fbf8f1;
+  --color-ivory-100: #f4eedf;
+  --color-ivory-200: #e9dfc8;
+
+  --animate-spin-slow: spin 80s linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-shimmer: shimmer 5s ease-in-out infinite;
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes shimmer {
+    0%,
+    60% {
+      transform: translateX(-140%) skewX(-18deg);
+    }
+    100% {
+      transform: translateX(260%) skewX(-18deg);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
 }
 
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: #d9b44a;
+  color: #04261c;
+}
+
+:focus-visible {
+  outline: 3px solid #c39a2e;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Decorative utilities ---------- */
+@utility text-gold-gradient {
+  background: linear-gradient(175deg, #f8edcc 0%, #e9cf8a 30%, #d9b44a 60%, #a67f1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold ray burst that fades towards the centre and the edge */
+@utility rays {
+  background: repeating-conic-gradient(from 0deg, rgb(217 180 74 / 0.28) 0 2.5deg, transparent 2.5deg 10deg);
+  -webkit-mask: radial-gradient(circle, transparent 24%, #000 34%, transparent 70%);
+  mask: radial-gradient(circle, transparent 24%, #000 34%, transparent 70%);
+}
+
+/* Hollow lettering for the oversized footer wordmark */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(217 180 74 / 0.4);
+}
+
+/* Boarding pass with a notch above and below the stub edge (wide screens) */
+@utility ticket-h {
+  -webkit-mask:
+    radial-gradient(circle 13px at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 13px at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 13px at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 13px at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+
+/* Same pass turned upright, notched on the left and right (narrow screens) */
+@utility ticket-v {
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 var(--stub), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% var(--stub), #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 13px at 0 var(--stub), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% var(--stub), #0000 97%, #000) right / 51% 100% no-repeat;
 }
