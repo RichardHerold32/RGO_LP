@@ -492,4 +492,9 @@ export const footer = {
   convenor: "Mr. Manikanta Chandana",
   phoneLabel: "Phone",
   phone: "9000188076",
+  coordinationLabel: "R&R Department Event Coordination",
+  coordinators: [
+    { name: "Mr. Santhosh", phone: "9542223383" },
+    { name: "Venkatesh", phone: "9281161882" },
+  ],
 };

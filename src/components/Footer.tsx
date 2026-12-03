@@ -1,4 +1,4 @@
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, Phone, User, Users } from "lucide-react";
 import { footer, hero, nav } from "@/content/site";
 import { Logo } from "./Logo";
 import { Container } from "./ui/Section";
@@ -53,6 +53,29 @@ export function Footer() {
               {footer.phone}
             </span>
           </a>
+        </div>
+      </Container>
+
+      {/* Event coordination contacts with tap-to-call */}
+      <Container className="mt-10">
+        <div className="flex flex-col gap-x-8 gap-y-3 rounded-3xl border border-gold-400/60 bg-ivory-50/[0.04] px-6 py-4 lg:flex-row lg:items-center lg:justify-center lg:rounded-full lg:py-3">
+          <p className="flex items-center gap-3 font-serif text-lg font-semibold text-ivory-50">
+            <Users aria-hidden className="size-6 shrink-0 text-gold-300" />
+            {footer.coordinationLabel}
+          </p>
+          {footer.coordinators.map((person) => (
+            <a
+              key={person.phone}
+              href={`tel:${person.phone}`}
+              aria-label={`Call ${person.name}: ${person.phone}`}
+              className="flex min-h-10 items-center gap-3 border-t border-gold-400/30 pt-3 text-[0.9375rem] font-semibold text-ivory-50 transition-colors hover:text-gold-300 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
+            >
+              <User aria-hidden className="size-5 shrink-0 text-gold-300" />
+              <span>
+                {person.name} – <span className="tabular-nums">{person.phone}</span>
+              </span>
+            </a>
+          ))}
         </div>
       </Container>
 
