@@ -3,8 +3,9 @@
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
-import { footer, nav } from "@/content/site";
+import { footer, nav, register } from "@/content/site";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { registerLinkProps } from "@/lib/registerLink";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -85,10 +86,10 @@ export function Navbar() {
           <ThemeToggle className="lg:ml-2" />
 
           <a
-            href="#register"
-            className="group hidden h-11 items-center gap-1.5 rounded-full bg-brand pl-5 pr-4 text-sm font-bold text-on-brand transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            {...registerLinkProps}
+            className="group hidden h-11 items-center gap-1.5 rounded-full bg-brand pl-5 pr-4 text-sm font-bold whitespace-nowrap text-on-brand transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
-            Register
+            {register.portal.label}
             <ArrowUpRight
               aria-hidden
               className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -165,11 +166,11 @@ export function Navbar() {
 
             <div className="relative flex flex-wrap items-center gap-3 px-5 pb-8 sm:px-8">
               <a
-                href="#register"
+                {...registerLinkProps}
                 onClick={() => setOpen(false)}
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-linear-to-b from-gold-300 to-gold-500 px-6 font-bold text-forest-950"
               >
-                Register
+                {register.portal.label}
                 <ArrowUpRight aria-hidden className="size-4" />
               </a>
               <a

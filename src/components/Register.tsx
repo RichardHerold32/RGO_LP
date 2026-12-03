@@ -1,37 +1,23 @@
 "use client";
 
-import { register, site, type Rich } from "@/content/site";
+import { HandCoins } from "lucide-react";
+import { register, site } from "@/content/site";
 import { useNow } from "@/hooks/useNow";
 import { daysLeft, windowPhase } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { Emblem } from "./Logo";
 import { Reveal } from "./ui/Reveal";
+import { RichText } from "./ui/RichText";
 import { Container, SectionHeading } from "./ui/Section";
 
-const { fee, steps } = register;
-
-function RichText({ parts }: { parts: Rich }) {
-  return (
-    <>
-      {parts.map((part, index) =>
-        typeof part === "string" ? (
-          part
-        ) : (
-          <strong key={index} className="font-extrabold">
-            {part.b}
-          </strong>
-        ),
-      )}
-    </>
-  );
-}
+const { fee, portal, steps } = register;
 
 function useStatus() {
   const now = useNow();
   if (now === null) return null;
   const phase = windowPhase(now, fee.opens, fee.closes);
   if (phase === "before") return { phase, text: "Opens on 2 December" };
-  if (phase === "closed") return { phase, text: "Registration has closed" };
+  if (phase === "closed") return { phase, text: portal.closed };
   const left = daysLeft(now, fee.closes);
   return { phase, text: left <= 1 ? "Open now · last day today" : `Open now · ${left} days left` };
 }
@@ -74,8 +60,33 @@ export function Register() {
           ))}
         </ol>
 
+        {/* Where the fee goes */}
+        <Reveal className="mt-12 lg:mt-14">
+          <div className="grid gap-7 rounded-[1.75rem] bg-ivory-50/45 p-6 ring-1 ring-forest-950/10 sm:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12 lg:p-10">
+            <p className="font-serif text-xl leading-snug text-forest-950 sm:text-2xl">
+              {register.statement}
+            </p>
+            <div>
+              <p className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-forest-900">
+                <HandCoins aria-hidden className="size-4" />
+                {register.payToLabel}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {register.payTo.map((person) => (
+                  <li
+                    key={person}
+                    className="rounded-full bg-forest-900 px-5 py-2.5 text-base font-bold text-gold-200"
+                  >
+                    {person}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+
         {/* Boarding pass */}
-        <Reveal className="mt-12 lg:mt-16">
+        <Reveal className="mt-10 lg:mt-12">
           <div className="drop-shadow-[0_30px_40px_rgb(4_38_28/0.35)]">
             <div className="ticket-v md:ticket-h flex flex-col overflow-hidden rounded-[1.75rem] [--stub:13.5rem] md:flex-row md:[--stub:19rem]">
               {/* Stub */}
@@ -88,13 +99,13 @@ export function Register() {
               </div>
 
               {/* Body */}
-              <div className="relative flex flex-1 flex-col justify-between gap-7 bg-ivory-50 p-6 sm:p-8 lg:flex-row lg:items-center lg:p-10">
+              <div className="relative flex flex-1 flex-col justify-between gap-7 bg-ivory-50 p-6 sm:p-8 lg:p-10 xl:flex-row xl:items-center">
                 <div className="min-w-0">
                   <p className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-gold-700">
                     <Emblem className="size-8" />
                     {site.title}
                   </p>
-                  <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
+                  <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-[1.3fr_1fr_1fr]">
                     <div className="col-span-2 sm:col-span-1">
                       <dt className="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-forest-900/60">
                         Registration window
@@ -143,8 +154,8 @@ export function Register() {
                 </div>
 
                 {/* Decorative barcode */}
-                <div aria-hidden className="flex shrink-0 flex-col items-start gap-2 lg:items-center">
-                  <div className="h-12 w-44 bg-[repeating-linear-gradient(90deg,#04261c_0_2px,transparent_2px_5px,#04261c_5px_6px,transparent_6px_9px,#04261c_9px_12px,transparent_12px_14px)] lg:h-28 lg:w-36" />
+                <div aria-hidden className="flex shrink-0 flex-col items-start gap-2 xl:items-center">
+                  <div className="h-12 w-44 bg-[repeating-linear-gradient(90deg,#04261c_0_2px,transparent_2px_5px,#04261c_5px_6px,transparent_6px_9px,#04261c_9px_12px,transparent_12px_14px)] xl:h-28 xl:w-36" />
                   <span className="font-mono text-[0.625rem] tracking-[0.3em] text-forest-900/70">
                     RGO · 2026 · 1729
                   </span>

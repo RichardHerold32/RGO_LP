@@ -13,20 +13,62 @@ const TARGETS = countdown.targets.map((target) => ({
 const UNITS = ["days", "hours", "minutes", "seconds"] as const;
 const UNIT_LABELS = { days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec" } as const;
 
-/** Live countdown to Level 1, then to the Grand Finale, then a thank-you note. */
-export function Countdown() {
+const UNIT_SHORT = { days: "d", hours: "h", minutes: "m", seconds: "s" } as const;
+
+/**
+ * Live countdown to Level 1, then to the Grand Finale, then a thank-you note.
+ * `compact` is the one-line version used where space is tight (the hero on phones and tablets).
+ */
+export function Countdown({ compact = false }: { compact?: boolean }) {
   const now = useNow();
   const target = now === null ? TARGETS[0] : TARGETS.find((item) => item.at > now);
 
   if (!target) {
     return (
-      <p className="font-serif text-xl italic text-brand sm:text-2xl" role="status">
+      <p
+        className={
+          compact
+            ? "font-serif text-sm italic leading-snug text-brand"
+            : "font-serif text-xl italic text-brand sm:text-2xl"
+        }
+        role="status"
+      >
         {countdown.done}
       </p>
     );
   }
 
   const parts = now === null ? null : splitDuration(target.at - now);
+
+  if (compact) {
+    return (
+      <div
+        role="timer"
+        aria-label={
+          parts
+            ? `${target.label} ${parts.days} days, ${parts.hours} hours and ${parts.minutes} minutes`
+            : target.label
+        }
+      >
+        <p className="text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-accent sm:text-[0.6875rem]">
+          {target.label}
+        </p>
+        <p
+          aria-hidden
+          className="mt-0.5 flex justify-center gap-1.5 font-serif text-[1.0625rem] font-medium leading-6 tabular-nums whitespace-nowrap text-brand sm:gap-2.5 sm:text-2xl sm:leading-8"
+        >
+          {UNITS.map((unit) => (
+            <span key={unit} className={unit === "seconds" ? "max-[359px]:hidden" : undefined}>
+              {parts ? String(parts[unit]).padStart(2, "0") : "--"}
+              <span className="ml-px font-sans text-[0.6875rem] font-bold text-muted sm:text-xs">
+                {UNIT_SHORT[unit]}
+              </span>
+            </span>
+          ))}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div

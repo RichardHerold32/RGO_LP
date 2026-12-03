@@ -52,7 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${fraunces.variable} antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Browser extensions add their own scripts to <head> before React starts, and React can
+            then compare this one against theirs. The script has already run, so stay quiet. */}
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Without JavaScript nothing animates in, so show everything straight away. */}
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important;height:auto!important}`}</style>

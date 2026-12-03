@@ -12,7 +12,8 @@ import {
 import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 import portrait from "@/assets/ramanujan.jpg";
-import { calendar, hero } from "@/content/site";
+import { calendar, hero, register } from "@/content/site";
+import { registerLinkProps } from "@/lib/registerLink";
 import { formatInr } from "@/lib/utils";
 import { Countdown } from "./Countdown";
 
@@ -36,6 +37,11 @@ const TICKER = [
   `${hero.eligibility.value} · ${hero.eligibility.board}`,
 ];
 
+/**
+ * The hero fills exactly one screen: the text blocks keep their size and the portrait takes
+ * whatever height is left (it measures its own box with container units, which need the
+ * section to have a fixed height). Very short screens get a minimum height and scroll.
+ */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -63,7 +69,7 @@ export function Hero() {
       id="top"
       ref={sectionRef}
       onPointerMove={onPointerMove}
-      className="relative isolate overflow-hidden bg-bg"
+      className="relative isolate flex h-svh min-h-[36rem] flex-col overflow-hidden bg-bg sm:min-h-[47rem] lg:min-h-[36rem]"
     >
       {/* Backdrop: soft gold light and hairline arcs */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -81,33 +87,45 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-14 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20 lg:pt-36">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-3 pt-[5.25rem] sm:px-8 sm:pb-5 sm:pt-24 lg:px-10 lg:pt-[5.75rem]">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="flex items-center justify-center gap-3 text-center text-[0.6875rem] font-bold uppercase tracking-[0.3em] text-muted sm:gap-5 sm:text-xs"
+          className="flex shrink-0 items-center justify-center gap-3 text-center text-[0.625rem] font-bold uppercase tracking-[0.22em] whitespace-nowrap text-muted sm:gap-5 sm:text-xs sm:tracking-[0.3em]"
         >
           <span aria-hidden className="hidden h-px w-12 bg-gold-500 sm:block" />
           {hero.org}
           <span aria-hidden className="hidden h-px w-12 bg-gold-500 sm:block" />
         </motion.p>
 
-        {/* Wordmark */}
-        <motion.div style={{ y: wordmarkY }} className="relative mt-3 sm:mt-4">
-          <motion.h1
-            initial={{ opacity: 0, y: 40, letterSpacing: "0.12em" }}
-            animate={{ opacity: 1, y: 0, letterSpacing: "-0.01em" }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-center font-serif text-[clamp(2.5rem,13.6vw,11.25rem)] font-semibold uppercase leading-[0.9] whitespace-nowrap text-brand"
-          >
-            {hero.title}
-          </motion.h1>
+        {/* Wordmark: sized by the narrower of the screen's width and height */}
+        <motion.div style={{ y: wordmarkY }} className="relative mt-1.5 shrink-0 sm:mt-2">
+          {/* One heading on two lines: the name, then the event and its year */}
+          <h1 className="text-center font-serif font-semibold uppercase whitespace-nowrap">
+            <motion.span
+              initial={{ opacity: 0, y: 40, letterSpacing: "0.12em" }}
+              animate={{ opacity: 1, y: 0, letterSpacing: "-0.01em" }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              className="block text-[clamp(2.25rem,min(13.6vw,16svh),11.25rem)] leading-[0.9] text-brand"
+            >
+              {hero.title}
+            </motion.span>{" "}
+            <motion.span
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-1.5 flex items-baseline justify-center gap-[0.4em] text-[clamp(0.9rem,min(5.2vw,6.15svh),4.4rem)] leading-none tracking-[0.02em] sm:mt-2.5"
+            >
+              <span className="text-brand">{hero.subtitle[0]}</span>
+              <span className="font-medium text-accent">{hero.subtitle[1]}</span>
+            </motion.span>
+          </h1>
           <motion.svg
             aria-hidden
             viewBox="0 0 600 40"
             preserveAspectRatio="none"
-            className="mx-auto -mt-1 h-5 w-[62%] sm:h-8"
+            className="mx-auto mt-0.5 h-3.5 w-[62%] sm:mt-1 sm:h-6"
             fill="none"
           >
             <motion.path
@@ -129,54 +147,56 @@ export function Hero() {
           </motion.svg>
         </motion.div>
 
-        <div className="mt-8 grid items-center gap-10 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)_minmax(0,1fr)] xl:gap-12">
-          {/* Portrait on a gold disc, circled by the formulas */}
+        <div className="mt-1 flex flex-1 flex-col lg:mt-2 lg:grid lg:grid-cols-[minmax(0,1fr)_min(20rem,36svh)_minmax(0,1fr)] lg:grid-rows-[1fr] lg:items-center lg:gap-8 xl:grid-cols-[minmax(0,1fr)_min(28rem,46svh)_minmax(0,1fr)] xl:gap-12">
+          {/* Portrait on a gold disc, circled by the formulas. It takes the height left over. */}
           <motion.div
             initial={{ opacity: 0, scale: 0.86 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             style={{ x: portraitX, y: portraitY }}
-            className="mx-auto w-full max-w-md lg:order-2"
+            className="flex w-full flex-1 flex-col lg:order-2 lg:self-stretch"
           >
-            <div className="relative mx-auto aspect-square w-[min(70vw,19rem)] sm:w-80 lg:w-full">
-              <svg
-                aria-hidden
-                viewBox="0 0 400 400"
-                className="absolute -inset-[11%] animate-spin-slow text-accent"
-              >
-                <defs>
-                  <path id="hero-ring" d="M200 200m-184 0a184 184 0 1 1 368 0a184 184 0 1 1-368 0" />
-                </defs>
-                <text
-                  fontFamily="var(--font-fraunces), Georgia, serif"
-                  fontSize="15"
-                  fontStyle="italic"
-                  fill="currentColor"
-                  opacity="0.85"
+            <div className="flex min-h-[7.5rem] flex-1 items-center justify-center [container-type:size]">
+              <div className="relative aspect-square w-[min(82cqw,82cqh)] max-w-[22rem]">
+                <svg
+                  aria-hidden
+                  viewBox="0 0 400 400"
+                  className="absolute -inset-[11%] animate-spin-slow text-accent"
                 >
-                  <textPath href="#hero-ring" textLength={RING_LENGTH} lengthAdjust="spacing">
-                    {RING_TEXT}
-                  </textPath>
-                </text>
-              </svg>
-              <div className="absolute inset-0 rounded-full bg-linear-to-br from-gold-100 via-gold-300 to-gold-500 shadow-[0_30px_70px_-20px_rgb(166_127_30/0.7)]" />
-              <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/60" />
-              <div className="absolute inset-[4%] overflow-hidden rounded-full">
-                <Image
-                  src={portrait}
-                  alt={hero.portrait.alt}
-                  priority
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 70vw"
-                  className="size-full scale-110 object-cover object-[50%_20%] mix-blend-multiply"
-                />
+                  <defs>
+                    <path id="hero-ring" d="M200 200m-184 0a184 184 0 1 1 368 0a184 184 0 1 1-368 0" />
+                  </defs>
+                  <text
+                    fontFamily="var(--font-fraunces), Georgia, serif"
+                    fontSize="15"
+                    fontStyle="italic"
+                    fill="currentColor"
+                    opacity="0.85"
+                  >
+                    <textPath href="#hero-ring" textLength={RING_LENGTH} lengthAdjust="spacing">
+                      {RING_TEXT}
+                    </textPath>
+                  </text>
+                </svg>
+                <div className="absolute inset-0 rounded-full bg-linear-to-br from-gold-100 via-gold-300 to-gold-500 shadow-[0_30px_70px_-20px_rgb(166_127_30/0.7)]" />
+                <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/60" />
+                <div className="absolute inset-[4%] overflow-hidden rounded-full">
+                  <Image
+                    src={portrait}
+                    alt={hero.portrait.alt}
+                    priority
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 352px, (min-width: 640px) 352px, 70vw"
+                    className="size-full scale-110 object-cover object-[50%_20%] mix-blend-multiply"
+                  />
+                </div>
               </div>
             </div>
-            <div className="mt-9 text-center">
-              <p className="font-serif text-xl font-medium tracking-wide text-ink sm:text-2xl">
+            <div className="shrink-0 pt-1 text-center sm:pt-2">
+              <p className="font-serif text-lg font-medium tracking-wide text-ink sm:text-2xl lg:text-xl xl:text-2xl">
                 {hero.portrait.name}
               </p>
-              <p className="mx-auto mt-1.5 flex max-w-xs items-center justify-center gap-3 text-xs font-medium text-balance text-muted sm:text-sm">
+              <p className="mt-0.5 hidden text-xs font-medium text-muted tall:block sm:text-sm">
                 {hero.portrait.caption}
               </p>
             </div>
@@ -187,61 +207,75 @@ export function Hero() {
             variants={stagger}
             initial="hidden"
             animate="show"
-            className="text-center lg:order-1 lg:text-left"
+            className="mt-2 shrink-0 text-center sm:mt-4 lg:order-1 lg:mt-0 lg:text-left"
           >
             <motion.p
               variants={rise}
-              className="text-sm font-bold uppercase tracking-[0.34em] text-ink sm:text-base"
-            >
-              {hero.subtitle[0]}
-            </motion.p>
-            <motion.p
-              variants={rise}
-              className="mt-1 font-serif text-[clamp(2.4rem,6vw,3.5rem)] font-semibold leading-none whitespace-nowrap text-accent lg:text-5xl xl:text-[3.5rem]"
-            >
-              {hero.subtitle[1]}
-            </motion.p>
-            <motion.p
-              variants={rise}
-              className="mx-auto mt-5 max-w-sm border-gold-500 font-serif text-xl italic leading-snug text-ink max-lg:border-t max-lg:pt-4 sm:text-2xl lg:mx-0 lg:border-l-[3px] lg:pl-4 lg:text-xl xl:text-2xl"
+              className="mx-auto max-w-sm border-gold-500 font-serif text-[1.0625rem] italic max-sm:px-5 leading-snug text-balance text-ink sm:max-w-md sm:text-2xl lg:mx-0 lg:border-l-[3px] lg:pl-4 lg:text-xl xl:text-2xl"
             >
               {hero.tag}
             </motion.p>
-            <motion.p variants={rise} className="mt-4 text-sm text-muted sm:text-base">
+            <motion.p
+              variants={rise}
+              className="mt-2 hidden text-sm text-muted tall:block sm:mt-3 sm:text-base"
+            >
               {hero.partOfPrefix} <strong className="font-bold text-ink">{hero.partOf}</strong>
             </motion.p>
 
             <motion.div
               variants={rise}
-              className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:flex-col lg:items-start xl:flex-row xl:justify-start"
+              className="mt-3 flex items-center justify-center gap-2.5 sm:mt-5 sm:gap-3 lg:justify-start"
             >
               <a
-                href={hero.primaryCta.href}
-                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-brand py-2.5 pl-6 pr-2.5 text-center text-sm font-bold text-on-brand shadow-[0_16px_36px_-14px_rgb(6_53_40/0.7)] transition-transform hover:-translate-y-0.5 sm:text-[0.9375rem]"
+                {...registerLinkProps}
+                className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-brand py-2 pl-5 pr-2 text-center text-[0.9375rem] font-bold whitespace-nowrap text-on-brand shadow-[0_16px_36px_-14px_rgb(6_53_40/0.7)] transition-transform hover:-translate-y-0.5 max-[359px]:pr-5 sm:min-h-14 sm:pl-7 sm:pr-2.5 sm:text-base lg:min-h-12 lg:pl-5 lg:pr-2 xl:min-h-14 xl:pl-7 xl:pr-2.5"
               >
-                <span className="text-balance">{hero.primaryCta.label}</span>
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 transition-transform group-hover:translate-x-0.5 dark:bg-forest-950 dark:text-gold-300">
+                <span>{register.portal.label}</span>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 transition-transform group-hover:translate-x-0.5 max-[359px]:hidden sm:size-9 lg:size-8 xl:size-9 dark:bg-forest-950 dark:text-gold-300">
                   <ArrowRight aria-hidden className="size-4" />
                 </span>
               </a>
               <a
                 href={hero.secondaryCta.href}
-                className="inline-flex min-h-14 items-center justify-center rounded-full border-2 border-brand/30 px-6 text-sm font-bold text-brand transition-colors hover:border-brand sm:text-[0.9375rem]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-brand/30 px-4 text-sm font-bold whitespace-nowrap text-brand transition-colors hover:border-brand sm:min-h-14 sm:px-6 sm:text-[0.9375rem] lg:min-h-12 lg:px-4 lg:text-sm xl:min-h-14 xl:px-6 xl:text-[0.9375rem]"
               >
                 {hero.secondaryCta.label}
               </a>
             </motion.div>
-            <motion.p variants={rise} className="mt-3 text-xs text-muted sm:text-sm">
+            <motion.p
+              variants={rise}
+              className="mt-2 hidden text-xs text-muted tall:block sm:mt-3 sm:text-sm"
+            >
               {hero.ctaNote}
             </motion.p>
           </motion.div>
 
-          {/* Right rail: who can enter, and how long is left */}
+          {/* Phones and tablets: eligibility and the countdown side by side in one slim card */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.6 }}
+            className="mx-auto mt-3 grid w-full max-w-md shrink-0 grid-cols-2 divide-x divide-line overflow-hidden rounded-2xl border border-line bg-surface/80 text-center shadow-card backdrop-blur-sm sm:mt-5 sm:max-w-xl lg:hidden"
+          >
+            <div className="px-2 py-2 sm:py-3">
+              <p className="text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-accent sm:text-[0.6875rem]">
+                {hero.eligibility.label} · {hero.eligibility.board}
+              </p>
+              <p className="mt-0.5 font-serif text-[1.0625rem] font-medium leading-6 whitespace-nowrap text-ink sm:text-2xl sm:leading-8">
+                {hero.eligibility.value}
+              </p>
+            </div>
+            <div className="px-2 py-2 sm:py-3">
+              <Countdown compact />
+            </div>
+          </motion.div>
+
+          {/* Wide screens, right rail: who can enter, and how long is left */}
           <motion.div
             variants={stagger}
             initial="hidden"
             animate="show"
-            className="flex flex-col items-center gap-8 lg:order-3 lg:items-end"
+            className="hidden flex-col items-end gap-5 lg:order-3 lg:flex xl:gap-7"
           >
             <motion.div
               variants={rise}
@@ -251,8 +285,8 @@ export function Hero() {
                 <GraduationCap aria-hidden className="size-4" />
                 {hero.eligibility.label}
               </p>
-              <div className="flex items-center justify-center gap-2.5 px-3 py-5">
-                <span className="font-serif text-[1.75rem] font-medium leading-none whitespace-nowrap text-ink sm:text-3xl lg:text-2xl xl:text-3xl">
+              <div className="flex items-center justify-center gap-2.5 px-3 py-4">
+                <span className="font-serif text-2xl font-medium leading-none whitespace-nowrap text-ink xl:text-3xl">
                   {hero.eligibility.value}
                 </span>
                 <span className="rounded-full bg-gold-300 px-2.5 py-1 text-xs font-extrabold text-forest-950">
@@ -271,7 +305,7 @@ export function Hero() {
       {/* Ticker repeating the key facts shown elsewhere on the page (decorative) */}
       <div
         aria-hidden
-        className="relative overflow-hidden border-y border-gold-500/50 bg-forest-900 py-3.5 text-ivory-50"
+        className="relative shrink-0 overflow-hidden border-y border-gold-500/50 bg-forest-900 py-2.5 text-ivory-50 sm:py-3.5"
       >
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
           {[0, 1].map((copy) => (
@@ -279,12 +313,10 @@ export function Hero() {
               {[...TICKER, ...TICKER, ...TICKER].map((item, index) => (
                 <li
                   key={index}
-                  className="flex items-center gap-6 pr-6 text-sm font-semibold uppercase tracking-[0.16em] whitespace-nowrap"
+                  className="flex items-center gap-6 pr-6 text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap sm:text-sm"
                 >
                   {item}
-                  <span className="text-gold-400">
-                    ✦
-                  </span>
+                  <span className="text-gold-400">✦</span>
                 </li>
               ))}
             </ul>

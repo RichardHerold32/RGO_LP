@@ -26,6 +26,35 @@ The two builds differ only in the URL prefix baked into asset links. A build mad
 
 To deploy, upload the contents of `out/` to any static host.
 
+### Deploying to the AWS instance
+
+1. Run `npm run build` (not `build:xampp`), so links are made for the root of the domain.
+2. Copy the contents of `out/` to the web root that the domain points to.
+3. Any web server can serve it (nginx or Apache). Node is not needed on the server.
+
+## Registration
+
+The fee is collected at school, so the site has no online registration. Every Register Now button (nav bar, mobile menu, hero, and the strip on the edge of phones) scrolls to the "How to register" section, which tells families to pay the School Level Coordinator or Class Teacher. The steps, the note below them and the two "pay to" names are `register.steps`, `register.statement` and `register.payTo` in `src/content/site.ts`.
+
+### The online form (parked)
+
+An online registration form was built and then taken out of the site. Its code is kept in `src/components/registration/` (`RegistrationPage.tsx` and `RegistrationForm.tsx`) with its settings under `register.form` in `src/content/site.ts`. It is not built into `out/` and nothing links to it.
+
+To bring it back:
+
+1. Create `src/app/register/page.tsx` containing:
+
+   ```tsx
+   import { RegistrationPage } from "@/components/registration/RegistrationPage";
+
+   export default RegistrationPage;
+   ```
+
+2. In `src/lib/registerLink.ts`, change the link to `` { href: `${basePath}/register/` } ``.
+3. Replace the placeholder names in `register.form.branches` with the real school branches.
+4. Set `register.form.action` to the server address that saves a registration and starts the payment. Until then the form saves and sends nothing. The server receives `student_name`, `admission_number`, `school_branch`, `grade`, `parent_name`, `parent_mobile` (10 digits) and `parent_email` as an ordinary form POST, and must validate them again.
+5. Rewrite the steps, FAQs and fee notes in `site.ts` for online payment.
+
 ## Editing content
 
 All text, dates, prizes, syllabus topics and FAQs live in one file: `src/content/site.ts`. Change it there and rebuild.
@@ -46,7 +75,7 @@ Topics ticked off in the syllabus are saved in the visitor's own browser (localS
 ```
 src/app/          layout (fonts, metadata, theme), page, global styles and colour tokens
 src/content/      site.ts — all copy and dates
-src/components/   one file per page section, plus puzzles/ and ui/ helpers
+src/components/   one file per page section, plus puzzles/, registration/ and ui/ helpers
 src/hooks/        shared clock, scroll-spy and browser storage
 src/lib/          date helpers, theme storage, utilities
 src/assets/       portrait image

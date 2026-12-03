@@ -32,9 +32,8 @@ export const hero = {
   partOfPrefix: "Part of",
   partOf: "Ganit Utsav 2026 – A Tribute to Ramanujan",
   eligibility: { label: "Eligibility", value: "Grades 6 · 7 · 8", board: "CBSE" },
-  primaryCta: { label: "Registration: 2 – 7 December · ₹100/-", href: "#register" },
   secondaryCta: { label: "See the dates", href: "#dates" },
-  ctaNote: "Fee payable at your school",
+  ctaNote: "Open 2 – 7 December · ₹100/- per student, payable at your school",
   portrait: {
     alt: "Sketch portrait of Srinivasa Ramanujan",
     name: "Srinivasa Ramanujan",
@@ -75,7 +74,7 @@ export const calendar = {
       date: "2 – 7 DEC",
       note: "₹100/- · fee payable at your school",
       detail:
-        "Tell your Maths teacher or School Coordinator that you want to take part, and pay the participation fee at your school.",
+        "Tell your School Level Coordinator or Class Teacher that you want to take part, and pay the participation fee to them at school.",
     },
     {
       id: "hall-ticket",
@@ -338,10 +337,68 @@ export const syllabus = {
 export const register = {
   eyebrow: "Registration",
   title: "How to register",
+  /** Label of every Register Now button. They all lead to this "How to register" section. */
+  portal: {
+    label: "Register Now",
+    closed: "Registration has closed",
+  },
+  /**
+   * The online registration form. NOT IN USE: the fee is collected at school, so the form is
+   * kept in the code (src/components/registration/) but is not part of the site. See the README.
+   */
+  form: {
+    /**
+     * Address of the server script that saves the registration and starts the payment.
+     * The form posts its fields there. While this is empty nothing is sent anywhere.
+     */
+    action: "",
+    eyebrow: "Online registration",
+    title: "Register for RGO 2026",
+    lead: "Enter the student and parent details, then continue to pay the participation fee online.",
+    required: "All fields are required.",
+    /** `name` is the field name the server receives. */
+    fields: {
+      studentName: { name: "student_name", label: "Student Name", placeholder: "Full name of the student" },
+      parentName: { name: "parent_name", label: "Parent Name", placeholder: "Full name of the parent" },
+      admissionNumber: {
+        name: "admission_number",
+        label: "Admission Number",
+        placeholder: "As on the school ID card",
+      },
+      branch: { name: "school_branch", label: "School Branch", placeholder: "Select your school" },
+      grade: { name: "grade", label: "Class/Grade", placeholder: "" },
+      mobile: { name: "parent_mobile", label: "Parent Mobile Number", placeholder: "10-digit number" },
+      email: { name: "parent_email", label: "Parent Email ID", placeholder: "name@example.com" },
+    },
+    /** PLACEHOLDER LIST: replace with the real branch names, one per line. */
+    branches: ["DPS Nacharam", "Branch name 2 (to be added)", "Branch name 3 (to be added)"],
+    grades: [6, 7, 8],
+    studentGroup: "Student",
+    parentGroup: "Parent",
+    submit: "Continue to payment",
+    after: "After successful payment, download the receipt and share it with your School Coordinator.",
+    back: "Back to the main site",
+    reviewTitle: "Check your details",
+    edit: "Edit details",
+    notConnectedTitle: "Online payment is not connected yet",
+    notConnected:
+      "Your details have not been sent or saved. Once the payment gateway is connected, this step will take you to pay the fee and download your receipt.",
+    closedText:
+      "The registration window for RGO 2026 is over. For any question, please contact your School Coordinator.",
+    notOpenText: "Registration opens on 2 December.",
+  },
   steps: [
-    ["Tell your Maths teacher or School Coordinator that you want to take part."],
     [
-      "Pay the participation fee of ₹100/- at your school between ",
+      "Tell your ",
+      { b: "School Level Coordinator" },
+      " or ",
+      { b: "Class Teacher" },
+      " that you want to take part.",
+    ],
+    [
+      "Pay the participation fee of ",
+      { b: "₹100/-" },
+      " to your School Level Coordinator or Class Teacher between ",
       { b: "2 and 7 December" },
       ".",
     ],
@@ -353,6 +410,10 @@ export const register = {
       ".",
     ],
   ] satisfies Rich[],
+  statement:
+    "Registration and payment are done at your school. There is no online payment: the participation fee is paid directly to your School Level Coordinator or Class Teacher.",
+  payToLabel: "Pay the fee to",
+  payTo: ["School Level Coordinator", "Class Teacher"],
   fee: {
     label: "Participation fee",
     amount: "₹100/-",
@@ -375,7 +436,15 @@ export const faq = {
     },
     {
       q: "How and where do I register?",
-      a: "At your own school, between 2 and 7 December. Give your name to your Maths teacher or School Coordinator and pay the ₹100/- fee at school.",
+      a: "At your own school, between 2 and 7 December. Tell your School Level Coordinator or Class Teacher that you want to take part and pay the ₹100/- fee to them.",
+    },
+    {
+      q: "How do I pay the registration fee?",
+      a: "At school, directly to your School Level Coordinator or Class Teacher. The fee is ₹100/- per student. There is no online payment.",
+    },
+    {
+      q: "What happens after I pay?",
+      a: "Collect your e-hall ticket from school on 8 December and bring it to the Level 1 test on 9 December.",
     },
     {
       q: "Is the fee refundable?",
@@ -411,7 +480,7 @@ export const faq = {
     },
     {
       q: "Whom do I contact with a question?",
-      a: "Your school's Maths teacher or School Coordinator first. For anything else, the Event Convenor, Mr. Manikanta Chandana, 9000188076.",
+      a: "Your School Level Coordinator or Class Teacher first. For anything else, the Event Convenor, Mr. Manikanta Chandana, 9000188076.",
     },
   ],
 };

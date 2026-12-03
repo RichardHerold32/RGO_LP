@@ -3,6 +3,8 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
+import { register } from "@/content/site";
+import { registerLinkProps } from "@/lib/registerLink";
 
 /**
  * Controls pinned to the edge of the screen.
@@ -20,7 +22,7 @@ export function FloatingActions() {
     <>
       <div className="pointer-events-none fixed inset-y-0 right-0 z-40 flex items-center sm:hidden">
         <motion.a
-          href="#register"
+          {...registerLinkProps}
           initial={{ x: 48 }}
           animate={{ x: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 28, delay: 0.6 }}
@@ -28,7 +30,7 @@ export function FloatingActions() {
         >
           {/* Reads bottom to top, like the spine of a book */}
           <span className="flex rotate-180 items-center gap-2 text-xs font-extrabold uppercase tracking-[0.22em] [writing-mode:vertical-rl]">
-            Register
+            {register.portal.label}
             <ArrowUpRight aria-hidden className="size-4 rotate-90" strokeWidth={2.5} />
           </span>
         </motion.a>

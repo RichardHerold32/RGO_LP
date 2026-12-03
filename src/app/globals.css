@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Screens with room to spare vertically; the hero shows its secondary lines only on these. */
+@custom-variant tall (@media (min-height: 700px));
 
 /* ---------- Theme tokens: forest green, antique gold, ivory ---------- */
 :root {
