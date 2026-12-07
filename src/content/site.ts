@@ -33,7 +33,7 @@ export const hero = {
   partOf: "Ganit Utsav 2026 – A Tribute to Ramanujan",
   eligibility: { label: "Eligibility", value: "Grades 6 · 7 · 8", board: "CBSE" },
   secondaryCta: { label: "See the dates", href: "#dates" },
-  ctaNote: "Open 2 – 7 December · ₹100/- per student, payable at your school",
+  ctaNote: "Register by 8 December 2026 · ₹100/- per student, payable at school",
   portrait: {
     alt: "Sketch portrait of Srinivasa Ramanujan",
     name: "Srinivasa Ramanujan",
@@ -50,11 +50,7 @@ export const hero = {
 };
 
 export const countdown = {
-  targets: [
-    { label: "Level 1 starts in", at: "2026-12-09T09:00:00+05:30" },
-    { label: "Grand Finale in", at: "2026-12-22T09:00:00+05:30" },
-  ],
-  done: "Thank you for celebrating Ganit Utsav 2026!",
+  label: "Registration closes in",
 };
 
 export const calendar = {
@@ -69,20 +65,20 @@ export const calendar = {
     {
       id: "registration",
       from: 2,
-      to: 7,
+      to: 8,
       tag: "Registration",
-      date: "2 – 7 DEC",
-      note: "₹100/- · fee payable at your school",
+      date: "2 – 8 DEC",
+      note: "Registrations extended till 8 December 2026",
       detail:
-        "Tell your School Level Coordinator or Class Teacher that you want to take part, and pay the participation fee to them at school.",
+        "Tell your School Level Coordinator or Class Teacher that you want to take part and pay the ₹100/- participation fee at school.",
     },
     {
       id: "hall-ticket",
       from: 8,
       to: 8,
-      tag: "E-hall ticket",
+      tag: "Registration deadline & e-hall ticket",
       date: "8 DEC",
-      note: "Collect it from school",
+      note: "Collect your ticket from school",
       detail: "Collect your e-hall ticket from school and bring it to the Level 1 test.",
     },
     {
@@ -337,10 +333,12 @@ export const syllabus = {
 export const register = {
   eyebrow: "Registration",
   title: "How to register",
-  /** Label of every Register Now button. They all lead to this "How to register" section. */
   portal: {
     label: "Register Now",
-    closed: "Registration has closed",
+    closed: "Registrations Closed",
+    detailsLabel: "Registration info",
+    examLabel: "Start Level 1",
+    examUrl: "#",
   },
   /**
    * The online registration form. NOT IN USE: the fee is collected at school, so the form is
@@ -398,8 +396,8 @@ export const register = {
     [
       "Pay the participation fee of ",
       { b: "₹100/-" },
-      " to your School Level Coordinator or Class Teacher between ",
-      { b: "2 and 7 December" },
+      " to your School Level Coordinator or Class Teacher by ",
+      { b: "8 December 2026" },
       ".",
     ],
     [
@@ -418,12 +416,13 @@ export const register = {
     label: "Participation fee",
     amount: "₹100/-",
     note: "per student · payable at your school",
-    window: "2 – 7 December",
+    window: "2–8 December 2026",
     opens: "2026-12-02",
-    /** Last day of registration (inclusive). */
-    closes: "2026-12-07",
+    closes: "2026-12-08T12:30:00+05:30",
   },
 };
+
+export const registrationClosesAt = Date.parse(register.fee.closes);
 
 export const faq = {
   eyebrow: "FAQs",
@@ -436,7 +435,7 @@ export const faq = {
     },
     {
       q: "How and where do I register?",
-      a: "At your own school, between 2 and 7 December. Tell your School Level Coordinator or Class Teacher that you want to take part and pay the ₹100/- fee to them.",
+      a: "Register at your school from 2 to 8 December 2026. Tell your School Level Coordinator or Class Teacher that you want to take part and pay the ₹100/- fee to them.",
     },
     {
       q: "How do I pay the registration fee?",

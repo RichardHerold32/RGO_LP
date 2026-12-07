@@ -1,14 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { countdown } from "@/content/site";
+import { countdown, register, registrationClosesAt } from "@/content/site";
 import { useNow } from "@/hooks/useNow";
 import { splitDuration } from "@/lib/dates";
-
-const TARGETS = countdown.targets.map((target) => ({
-  label: target.label,
-  at: new Date(target.at).getTime(),
-}));
 
 const UNITS = ["days", "hours", "minutes", "seconds"] as const;
 const UNIT_LABELS = { days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec" } as const;
@@ -16,14 +11,13 @@ const UNIT_LABELS = { days: "Days", hours: "Hours", minutes: "Min", seconds: "Se
 const UNIT_SHORT = { days: "d", hours: "h", minutes: "m", seconds: "s" } as const;
 
 /**
- * Live countdown to Level 1, then to the Grand Finale, then a thank-you note.
+ * Live countdown until registration closes.
  * `compact` is the one-line version used where space is tight (the hero on phones and tablets).
  */
 export function Countdown({ compact = false }: { compact?: boolean }) {
-  const now = useNow();
-  const target = now === null ? TARGETS[0] : TARGETS.find((item) => item.at > now);
+  const now = useNow(registrationClosesAt);
 
-  if (!target) {
+  if (now !== null && now >= registrationClosesAt) {
     return (
       <p
         className={
@@ -33,25 +27,24 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
         }
         role="status"
       >
-        {countdown.done}
+        {register.portal.closed}
       </p>
     );
   }
 
-  const parts = now === null ? null : splitDuration(target.at - now);
+  const parts = now === null ? null : splitDuration(registrationClosesAt - now);
+  const label = parts
+    ? `${countdown.label} ${parts.days} days, ${parts.hours} hours, ${parts.minutes} minutes and ${parts.seconds} seconds`
+    : countdown.label;
 
   if (compact) {
     return (
       <div
         role="timer"
-        aria-label={
-          parts
-            ? `${target.label} ${parts.days} days, ${parts.hours} hours and ${parts.minutes} minutes`
-            : target.label
-        }
+        aria-label={label}
       >
         <p className="text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-accent sm:text-[0.6875rem]">
-          {target.label}
+          {countdown.label}
         </p>
         <p
           aria-hidden
@@ -71,27 +64,20 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div
-      role="timer"
-      aria-label={
-        parts
-          ? `${target.label} ${parts.days} days, ${parts.hours} hours and ${parts.minutes} minutes`
-          : target.label
-      }
-    >
+    <div role="timer" aria-label={label} className="w-full">
       <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
         <span aria-hidden className="relative flex size-2">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold-500 opacity-70" />
           <span className="relative inline-flex size-2 rounded-full bg-gold-500" />
         </span>
-        {target.label}
+        {countdown.label}
       </p>
-      <div aria-hidden className="flex divide-x divide-line">
+      <div aria-hidden className="grid grid-cols-4 divide-x divide-line">
         {UNITS.map((unit) => {
           const text = parts ? String(parts[unit]).padStart(2, "0") : "--";
           return (
-            <div key={unit} className="px-3.5 text-center first:pl-0 last:pr-0 sm:px-4">
-              <div className="relative h-11 w-[2.6rem] overflow-hidden sm:h-12 sm:w-12">
+            <div key={unit} className="text-center">
+              <div className="relative h-11 overflow-y-clip sm:h-12">
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.span
                     key={text}

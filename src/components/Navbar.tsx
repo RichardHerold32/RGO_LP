@@ -3,7 +3,8 @@
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
-import { footer, nav, register } from "@/content/site";
+import { footer, nav, register, registrationClosesAt } from "@/content/site";
+import { useDeadlineReached } from "@/hooks/useNow";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { registerLinkProps } from "@/lib/registerLink";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,8 @@ const SPY_IDS = ["top", "dates", ...nav.map((item) => item.id)] as const;
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const active = useScrollSpy(SPY_IDS);
+  const registrationClosed = useDeadlineReached(registrationClosesAt);
+  const registerLabel = registrationClosed ? register.portal.detailsLabel : register.portal.label;
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
@@ -89,7 +92,7 @@ export function Navbar() {
             {...registerLinkProps}
             className="group hidden h-11 items-center gap-1.5 rounded-full bg-brand pl-5 pr-4 text-sm font-bold whitespace-nowrap text-on-brand transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
-            {register.portal.label}
+            {registerLabel}
             <ArrowUpRight
               aria-hidden
               className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -170,7 +173,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-linear-to-b from-gold-300 to-gold-500 px-6 font-bold text-forest-950"
               >
-                {register.portal.label}
+                {registerLabel}
                 <ArrowUpRight aria-hidden className="size-4" />
               </a>
               <a

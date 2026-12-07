@@ -3,7 +3,8 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
-import { register } from "@/content/site";
+import { register, registrationClosesAt } from "@/content/site";
+import { useDeadlineReached } from "@/hooks/useNow";
 import { registerLinkProps } from "@/lib/registerLink";
 
 /**
@@ -15,6 +16,7 @@ import { registerLinkProps } from "@/lib/registerLink";
  */
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const registrationClosed = useDeadlineReached(registrationClosesAt);
   const { scrollY, scrollYProgress } = useScroll();
   useMotionValueEvent(scrollY, "change", (value) => setShowTop(value > 700));
 
@@ -30,7 +32,7 @@ export function FloatingActions() {
         >
           {/* Reads bottom to top, like the spine of a book */}
           <span className="flex rotate-180 items-center gap-2 text-xs font-extrabold uppercase tracking-[0.22em] [writing-mode:vertical-rl]">
-            {register.portal.label}
+            {registrationClosed ? register.portal.detailsLabel : register.portal.label}
             <ArrowUpRight aria-hidden className="size-4 rotate-90" strokeWidth={2.5} />
           </span>
         </motion.a>

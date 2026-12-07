@@ -3,7 +3,7 @@
 import { ArrowUpRight, ChevronDown, Star, Trophy } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { calendar } from "@/content/site";
+import { calendar, registrationClosesAt } from "@/content/site";
 import { useNow } from "@/hooks/useNow";
 import { cn, formatInr } from "@/lib/utils";
 import { Reveal } from "./ui/Reveal";
@@ -27,8 +27,6 @@ function todayInDecember(now: number) {
   return ist.getUTCDate();
 }
 
-const eventOn = (day: number) => events.find((event) => day >= event.from && day <= event.to);
-
 const CELLS: (number | null)[] = [
   ...Array.from({ length: calendar.leadingBlanks }, () => null),
   ...Array.from({ length: calendar.days }, (_, index) => index + 1),
@@ -40,7 +38,10 @@ export function DatesCalendar() {
   const [picked, setPicked] = useState<EventId | null>(null);
 
   // Until someone picks a date, show whatever is happening now or coming next.
-  const upcoming = today === null ? events[0] : (events.find((event) => event.to >= today) ?? events[events.length - 1]);
+  const registrationClosed = now !== null && now >= registrationClosesAt;
+  const upcoming = events.find((event) =>
+    (today === null || event.to >= today) && !(event.id === "registration" && registrationClosed)
+  ) ?? events[events.length - 1];
   const selected = picked ?? upcoming.id;
 
   return (
@@ -67,8 +68,8 @@ export function DatesCalendar() {
             <ul className="border-t border-ivory-50/15">
               {events.map((event) => {
                 const open = selected === event.id;
-                const past = today !== null && today > event.to;
-                const live = today !== null && today >= event.from && today <= event.to;
+                const past = (today !== null && today > event.to) || (event.id === "registration" && registrationClosed);
+                const live = !past && today !== null && today >= event.from && today <= event.to;
                 return (
                   <li key={event.id} className="border-b border-ivory-50/15">
                     <button
@@ -175,7 +176,8 @@ export function DatesCalendar() {
 
               {CELLS.map((day, index) => {
                 if (day === null) return <span key={`blank-${index}`} />;
-                const event = eventOn(day);
+                const range = events.find((item) => item.from !== item.to && day >= item.from && day <= item.to);
+                const event = events.find((item) => item.from === day && item.to === day) ?? range;
                 const column = index % 7;
                 const isToday = today === day;
 
@@ -199,10 +201,10 @@ export function DatesCalendar() {
                     className={cn(
                       "relative my-0.5 flex aspect-square items-center justify-center",
                       // A multi-day event reads as one continuous band across the week.
-                      isRange && "transition-colors duration-300",
-                      isRange && (isSelected ? "bg-gold-300" : "bg-gold-200"),
-                      isRange && (day === event.from || column === 0) && "rounded-l-full",
-                      isRange && (day === event.to || column === 6) && "rounded-r-full",
+                      range && "transition-colors duration-300",
+                      range && (selected === range.id ? "bg-gold-300" : "bg-gold-200"),
+                      range && (day === range.from || column === 0) && "rounded-l-full",
+                      range && (day === range.to || column === 6) && "rounded-r-full",
                     )}
                   >
                     <button

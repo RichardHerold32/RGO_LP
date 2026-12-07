@@ -16,10 +16,10 @@ export function dayPhase(now: number, day: string): Phase {
 
 export type WindowPhase = "before" | "open" | "closed";
 
-/** Where `now` falls relative to an inclusive date range (IST). */
-export function windowPhase(now: number, firstDay: string, lastDay: string): WindowPhase {
+/** Opens at midnight IST and closes at the exact timestamp supplied. */
+export function windowPhase(now: number, firstDay: string, closesAt: string): WindowPhase {
   if (now < istDayStart(firstDay)) return "before";
-  return now < istDayStart(lastDay) + DAY_MS ? "open" : "closed";
+  return now < Date.parse(closesAt) ? "open" : "closed";
 }
 
 /** Whole days left until the end of `lastDay` (IST), counting today. */
@@ -28,7 +28,7 @@ export function daysLeft(now: number, lastDay: string) {
 }
 
 export function splitDuration(ms: number) {
-  let s = Math.max(0, Math.floor(ms / 1000));
+  let s = Math.max(0, Math.ceil(ms / 1000));
   const days = Math.floor(s / 86_400);
   s %= 86_400;
   const hours = Math.floor(s / 3600);

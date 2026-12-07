@@ -18,8 +18,8 @@ function useStatus() {
   const phase = windowPhase(now, fee.opens, fee.closes);
   if (phase === "before") return { phase, text: "Opens on 2 December" };
   if (phase === "closed") return { phase, text: portal.closed };
-  const left = daysLeft(now, fee.closes);
-  return { phase, text: left <= 1 ? "Open now · last day today" : `Open now · ${left} days left` };
+  const left = daysLeft(now, fee.closes.slice(0, 10));
+  return { phase, text: left === 1 ? "Closes today" : `Open now · ${left} days left` };
 }
 
 export function Register() {

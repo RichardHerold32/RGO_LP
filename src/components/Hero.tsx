@@ -12,7 +12,8 @@ import {
 import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 import portrait from "@/assets/ramanujan.jpg";
-import { calendar, hero, register } from "@/content/site";
+import { calendar, hero, register, registrationClosesAt } from "@/content/site";
+import { useDeadlineReached } from "@/hooks/useNow";
 import { registerLinkProps } from "@/lib/registerLink";
 import { formatInr } from "@/lib/utils";
 import { Countdown } from "./Countdown";
@@ -44,6 +45,7 @@ const TICKER = [
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const registrationClosed = useDeadlineReached(registrationClosesAt);
 
   // The portrait leans gently away from the pointer…
   const pointerX = useMotionValue(0);
@@ -227,10 +229,11 @@ export function Hero() {
               className="mt-3 flex items-center justify-center gap-2.5 sm:mt-5 sm:gap-3 lg:justify-start"
             >
               <a
-                {...registerLinkProps}
+                href={registrationClosed ? register.portal.examUrl : registerLinkProps.href}
+                aria-label={registrationClosed ? "Start Ramanujan Ganit Olympiad Level 1" : undefined}
                 className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-brand py-2 pl-5 pr-2 text-center text-[0.9375rem] font-bold whitespace-nowrap text-on-brand shadow-[0_16px_36px_-14px_rgb(6_53_40/0.7)] transition-transform hover:-translate-y-0.5 max-[359px]:pr-5 sm:min-h-14 sm:pl-7 sm:pr-2.5 sm:text-base lg:min-h-12 lg:pl-5 lg:pr-2 xl:min-h-14 xl:pl-7 xl:pr-2.5"
               >
-                <span>{register.portal.label}</span>
+                <span>{registrationClosed ? register.portal.examLabel : register.portal.label}</span>
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 transition-transform group-hover:translate-x-0.5 max-[359px]:hidden sm:size-9 lg:size-8 xl:size-9 dark:bg-forest-950 dark:text-gold-300">
                   <ArrowRight aria-hidden className="size-4" />
                 </span>
@@ -246,7 +249,7 @@ export function Hero() {
               variants={rise}
               className="mt-2 hidden text-xs text-muted tall:block sm:mt-3 sm:text-sm"
             >
-              {hero.ctaNote}
+              {registrationClosed ? "Level 1 takes place on 9 December 2026." : hero.ctaNote}
             </motion.p>
           </motion.div>
 

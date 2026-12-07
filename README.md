@@ -34,7 +34,7 @@ To deploy, upload the contents of `out/` to any static host.
 
 ## Registration
 
-The fee is collected at school, so the site has no online registration. Every Register Now button (nav bar, mobile menu, hero, and the strip on the edge of phones) scrolls to the "How to register" section, which tells families to pay the School Level Coordinator or Class Teacher. The steps, the note below them and the two "pay to" names are `register.steps`, `register.statement` and `register.payTo` in `src/content/site.ts`.
+The fee is collected at school. While registration is open, Register Now buttons scroll to the school payment instructions. At 12:30 PM IST on 8 December 2026 the countdown reads “Registrations Closed” and the hero button changes to “Start Level 1”. Set `register.portal.examUrl` in `src/content/site.ts` to the exam portal URL when available. Its current value is `#`. The navigation and mobile edge links continue to show registration information.
 
 ### The online form (parked)
 
@@ -61,10 +61,9 @@ All text, dates, prizes, syllabus topics and FAQs live in one file: `src/content
 
 Dates that drive live behaviour (the countdown, the Upcoming / Today / Completed badges, and the registration status) are in the same file:
 
-- `countdown.targets` — countdown end times
 - `calendar.events` — the days marked on the December calendar
 - `journey.steps[].day` — the day of each level
-- `register.fee.opens` / `closes` — the registration window
+- `register.fee.opens` / `closes` — the opening day and exact closing timestamp. The countdown and hero use the same closing timestamp.
 
 The Puzzle Lab has four puzzles in `src/components/puzzles/`. The fourth, the birthday square, is a bonus that is not on the original page; to drop it, remove its entry from the `TABS` list in `src/components/Puzzles.tsx`.
 
