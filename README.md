@@ -34,7 +34,7 @@ To deploy, upload the contents of `out/` to any static host.
 
 ## Registration
 
-The fee is collected at school. While registration is open, Register Now buttons scroll to the school payment instructions. At 12:30 PM IST on 8 December 2026 the countdown reads “Registrations Closed” and the hero button changes to “Start Level 1”. Set `register.portal.examUrl` in `src/content/site.ts` to the exam portal URL when available. Its current value is `#`. The navigation and mobile edge links continue to show registration information.
+The fee is collected at school. While registration is open, Register Now buttons scroll to the school payment instructions. At 12:30 PM IST on 8 December 2026 the countdown reads “Registrations Closed” and the hero button changes to “Start Level 1”, linking to the exam portal configured in `register.portal.examUrl` in `src/content/site.ts`. The navigation and mobile edge links continue to show registration information.
 
 ### The online form (parked)
 

@@ -338,7 +338,7 @@ export const register = {
     closed: "Registrations Closed",
     detailsLabel: "Registration info",
     examLabel: "Start Level 1",
-    examUrl: "#",
+    examUrl: "https://rgo-exam.k-innovative.com/",
   },
   /**
    * The online registration form. NOT IN USE: the fee is collected at school, so the form is
