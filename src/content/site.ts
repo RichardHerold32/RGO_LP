@@ -32,7 +32,7 @@ export const hero = {
   partOfPrefix: "Part of",
   partOf: "Ganit Utsav 2026 – A Tribute to Ramanujan",
   eligibility: { label: "Eligibility", value: "Grades 6 · 7 · 8", board: "CBSE" },
-  secondaryCta: { label: "See the dates", href: "#dates" },
+  secondaryCta: { label: "Instructions", href: "#instructions" },
   ctaNote: "Register by 8 December 2026 · ₹100/- per student, payable at school",
   portrait: {
     alt: "Sketch portrait of Srinivasa Ramanujan",
@@ -51,6 +51,79 @@ export const hero = {
 
 export const countdown = {
   label: "Registration closes in",
+};
+
+/** The pop-up that celebrates the registration milestone. Shown on every page load. */
+export const milestone = {
+  ribbon: "Congratulations!",
+  lead: "RGO 2026 has crossed",
+  count: 2000,
+  unit: "Registrations",
+  note: "A proud milestone for DPS and Pallavi Group.",
+  dismiss: "Continue",
+};
+
+/** What students need to know on the day of the Level 1 online test. */
+export const instructions = {
+  eyebrow: "Level 1 · Online test",
+  title: "Instructions for students",
+  lead: [
+    "Get ready for the ",
+    { b: "Ramanujan Ganit Olympiad – Level 1" },
+    "! Please read these instructions carefully.",
+  ] satisfies Rich,
+  facts: [
+    { value: "60", label: "Minutes" },
+    { value: "25", label: "Questions (MCQ)" },
+    { value: "100", label: "Marks" },
+    { value: "0", label: "Negative marks" },
+  ],
+  before: {
+    title: "Before the test",
+    items: [
+      ["Know your ", { b: "time slot" }, " in the computer lab (your class teacher will tell you)."],
+      [
+        "Write your ",
+        { b: "Login ID and Password in your school diary" },
+        " and bring the diary with you to the computer lab.",
+      ],
+      ["Bring a ", { b: "pen/pencil" }, ". Rough paper is for any working you need to do."],
+    ] satisfies Rich[],
+  },
+  during: {
+    title: "During the test",
+    items: [
+      [
+        "Sit at the system given to you and ",
+        { b: "log in using your Login ID and Password" },
+        ". Ask the teacher if you need help with logging in.",
+      ],
+      ["Read every question carefully. Use the rough paper for your working."],
+      ["There is ", { b: "no negative marking" }, ", so attempt ", { b: "every" }, " question."],
+      [{ b: "No calculators or books" }, " are allowed in the lab."],
+      [
+        "Keep an eye on the timer and click ",
+        { b: "Submit" },
+        " before you leave. Hand over your rough sheets to the teacher.",
+      ],
+    ] satisfies Rich[],
+  },
+  next: {
+    title: "What next?",
+    text: [
+      "The ",
+      { b: "top 100 students of each grade" },
+      " move to ",
+      { b: "Level 2 (Monday, 14 December)" },
+      ". Results will be announced on ",
+      { b: "10 December" },
+      ".",
+    ] satisfies Rich,
+    dates: [
+      { label: "Results", date: "10 Dec" },
+      { label: "Level 2", date: "14 Dec" },
+    ],
+  },
 };
 
 export const calendar = {

@@ -4,7 +4,9 @@ import { Faq } from "@/components/Faq";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
+import { Instructions } from "@/components/Instructions";
 import { Journey } from "@/components/Journey";
+import { MilestonePopup } from "@/components/MilestonePopup";
 import { Navbar } from "@/components/Navbar";
 import { Prizes } from "@/components/Prizes";
 import { Puzzles } from "@/components/Puzzles";
@@ -17,6 +19,7 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Instructions />
         <DatesCalendar />
         <About />
         <Journey />
@@ -28,6 +31,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingActions />
+      <MilestonePopup />
     </>
   );
 }

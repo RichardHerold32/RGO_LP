@@ -40,8 +40,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Runs before first paint so the saved (or system) theme never flashes.
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('rgo-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t}catch(e){d.dataset.theme='light'}})();`;
+// The site opens in the light theme. Dark is used only when the visitor picked it with the
+// toggle before. Runs before first paint so a saved dark theme never flashes light.
+const themeScript = `(function(){var d=document.documentElement;try{d.dataset.theme=localStorage.getItem('rgo-theme')==='dark'?'dark':'light'}catch(e){d.dataset.theme='light'}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

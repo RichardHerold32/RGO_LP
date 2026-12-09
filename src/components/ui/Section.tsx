@@ -38,8 +38,8 @@ const LEAD_TONE: Record<Tone, string> = {
 };
 
 type SectionHeadingProps = {
-  /** Two-digit section number shown before the label, e.g. "02". */
-  index: string;
+  /** Two-digit section number shown before the label, e.g. "02". Leave out for an unnumbered notice. */
+  index?: string;
   eyebrow: string;
   title: string;
   lead?: string;
@@ -72,9 +72,11 @@ export function SectionHeading({
           align === "center" && "justify-center",
         )}
       >
-        <span aria-hidden className="font-serif text-lg font-normal italic tracking-normal">
-          {index}
-        </span>
+        {index && (
+          <span aria-hidden className="font-serif text-lg font-normal italic tracking-normal">
+            {index}
+          </span>
+        )}
         <span aria-hidden className="h-px w-10 bg-current opacity-50" />
         {eyebrow}
       </p>
