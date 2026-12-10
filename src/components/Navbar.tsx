@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-// "top", "instructions" and "dates" are watched too, so no link stays lit above About.
-const SPY_IDS = ["top", "instructions", "dates", ...nav.map((item) => item.id)] as const;
+// Sections without a nav link are watched too, so no link stays lit while they are on screen.
+const SPY_IDS = ["top", "instructions", "dates", "gallery", ...nav.map((item) => item.id)] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);

@@ -34,7 +34,11 @@ To deploy, upload the contents of `out/` to any static host.
 
 ## Registration
 
-The fee is collected at school. While registration is open, Register Now buttons scroll to the school payment instructions. At 12:30 PM IST on 8 December 2026 the countdown reads “Registrations Closed” and the hero button changes to “Start Level 1”, linking to the exam portal configured in `register.portal.examUrl` in `src/content/site.ts`. The navigation and mobile edge links continue to show registration information.
+The fee is collected at school. While registration is open, Register Now buttons scroll to the school payment instructions. At 12:30 PM IST on 8 December 2026 the countdown reads “Registrations Closed” and the hero button changes to the result check (see below). The navigation and mobile edge links continue to show registration information.
+
+## Results
+
+Students check whether they qualified for the next level by entering their registration (hall ticket) number in a pop-up. The pop-up opens from the hero button and from the button under the Levels funnel, or from a link ending in `#result`. Everything for it, including each level's qualifier list, lives in `src/results/`. Its README explains how to publish Level 2 and Grand Finale results.
 
 ### The online form (parked)
 
@@ -65,6 +69,8 @@ Dates that drive live behaviour (the countdown, the Upcoming / Today / Completed
 - `journey.steps[].day` — the day of each level
 - `register.fee.opens` / `closes` — the opening day and exact closing timestamp. The countdown and hero use the same closing timestamp.
 
+The Level 1 photo gallery is listed under `gallery` in the same file, with the photos in `public/RGO_2026_Level1_Best_Photos/`. The grid shows small copies from its `thumbs/` sub-folder; after adding or replacing photos, run `npm run thumbs -- public/RGO_2026_Level1_Best_Photos` to remake them. Full-size photos load only when one is opened.
+
 The Puzzle Lab has four puzzles in `src/components/puzzles/`. The fourth, the birthday square, is a bonus that is not on the original page; to drop it, remove its entry from the `TABS` list in `src/components/Puzzles.tsx`.
 
 Topics ticked off in the syllabus are saved in the visitor's own browser (localStorage key `rgo-revised`); nothing is sent anywhere.
@@ -74,6 +80,7 @@ Topics ticked off in the syllabus are saved in the visitor's own browser (localS
 ```
 src/app/          layout (fonts, metadata, theme), page, global styles and colour tokens
 src/content/      site.ts — all copy and dates
+src/results/      result check: per-level settings and qualifier lists (see its README)
 src/components/   one file per page section, plus puzzles/, registration/ and ui/ helpers
 src/hooks/        shared clock, scroll-spy and browser storage
 src/lib/          date helpers, theme storage, utilities

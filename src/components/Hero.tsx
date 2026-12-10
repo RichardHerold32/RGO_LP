@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, ListChecks, Trophy } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -14,9 +14,9 @@ import { useRef, type PointerEvent } from "react";
 import portrait from "@/assets/ramanujan.jpg";
 import { calendar, hero, register, registrationClosesAt } from "@/content/site";
 import { useDeadlineReached } from "@/hooks/useNow";
-import { registerLinkProps } from "@/lib/registerLink";
+import { publicHref, registerLinkProps } from "@/lib/registerLink";
+import { activeRound, resultLinkProps } from "@/results";
 import { formatInr } from "@/lib/utils";
-import { Countdown } from "./Countdown";
 
 const stagger: Variants = {
   hidden: {},
@@ -32,6 +32,8 @@ const rise: Variants = {
 const RING_TEXT = hero.formulas.join("   ✦   ") + "   ✦   ";
 const RING_LENGTH = Math.round(2 * Math.PI * 184);
 
+const DOC_ICONS = { list: ListChecks, trophy: Trophy } as const;
+
 const TICKER = [
   ...calendar.events.map((event) => `${event.tag} · ${event.date}`),
   `${calendar.prize.tag} · ₹${formatInr(calendar.prize.amount)}`,
@@ -46,6 +48,10 @@ const TICKER = [
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const registrationClosed = useDeadlineReached(registrationClosesAt);
+  // Once registration has closed, the main button opens the result check (if one is live).
+  const result = registrationClosed ? activeRound : null;
+  const documents = result?.documents ?? [];
+  const note = registrationClosed ? result?.heroNote : hero.ctaNote;
 
   // The portrait leans gently away from the pointer…
   const pointerX = useMotionValue(0);
@@ -226,14 +232,21 @@ export function Hero() {
 
             <motion.div
               variants={rise}
-              className="mt-3 flex items-center justify-center gap-2.5 sm:mt-5 sm:gap-3 lg:justify-start"
+              className="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5 sm:gap-3 lg:justify-start"
             >
               <a
-                href={registrationClosed ? register.portal.examUrl : registerLinkProps.href}
-                aria-label={registrationClosed ? "Start Ramanujan Ganit Olympiad Level 1" : undefined}
+                {...(result ? resultLinkProps : registerLinkProps)}
                 className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-brand py-2 pl-5 pr-2 text-center text-[0.9375rem] font-bold whitespace-nowrap text-on-brand shadow-[0_16px_36px_-14px_rgb(6_53_40/0.7)] transition-transform hover:-translate-y-0.5 max-[359px]:pr-5 sm:min-h-14 sm:pl-7 sm:pr-2.5 sm:text-base lg:min-h-12 lg:pl-5 lg:pr-2 xl:min-h-14 xl:pl-7 xl:pr-2.5"
               >
-                <span>{registrationClosed ? register.portal.examLabel : register.portal.label}</span>
+                {result ? (
+                  <>
+                    {/* The full label on tablets, where the row has room; the short one elsewhere */}
+                    <span className="sm:max-lg:hidden">{result.button.short}</span>
+                    <span className="hidden sm:max-lg:inline">{result.button.label}</span>
+                  </>
+                ) : (
+                  <span>{registrationClosed ? register.portal.detailsLabel : register.portal.label}</span>
+                )}
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 transition-transform group-hover:translate-x-0.5 max-[359px]:hidden sm:size-9 lg:size-8 xl:size-9 dark:bg-forest-950 dark:text-gold-300">
                   <ArrowRight aria-hidden className="size-4" />
                 </span>
@@ -245,63 +258,104 @@ export function Hero() {
                 {hero.secondaryCta.label}
               </a>
             </motion.div>
-            <motion.p
-              variants={rise}
-              className="mt-2 hidden text-xs text-muted tall:block sm:mt-3 sm:text-sm"
-            >
-              {registrationClosed ? "Level 1 takes place on 9 December 2026." : hero.ctaNote}
-            </motion.p>
+            {note && (
+              <motion.p
+                variants={rise}
+                className="mt-2 hidden text-xs text-muted tall:block sm:mt-3 sm:text-sm"
+              >
+                {note}
+              </motion.p>
+            )}
           </motion.div>
 
-          {/* Phones and tablets: eligibility and the countdown side by side in one slim card */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.6 }}
-            className="mx-auto mt-3 grid w-full max-w-md shrink-0 grid-cols-2 divide-x divide-line overflow-hidden rounded-2xl border border-line bg-surface/80 text-center shadow-card backdrop-blur-sm sm:mt-5 sm:max-w-xl lg:hidden"
-          >
-            <div className="px-2 py-2 sm:py-3">
-              <p className="text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-accent sm:text-[0.6875rem]">
-                {hero.eligibility.label} · {hero.eligibility.board}
-              </p>
-              <p className="mt-0.5 font-serif text-[1.0625rem] font-medium leading-6 whitespace-nowrap text-ink sm:text-2xl sm:leading-8">
-                {hero.eligibility.value}
-              </p>
-            </div>
-            <div className="px-2 py-2 sm:py-3">
-              <Countdown compact />
-            </div>
-          </motion.div>
+          {documents.length > 0 && (
+            <>
+              {/* Phones and tablets: the results PDFs side by side in one slim card */}
+              <motion.ul
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, delay: 0.6 }}
+                aria-label="Level 1 results (PDF)"
+                className="mx-auto mt-3 grid w-full max-w-md shrink-0 grid-cols-2 divide-x divide-line overflow-hidden rounded-2xl border border-line bg-surface/80 shadow-card backdrop-blur-sm sm:mt-5 sm:max-w-xl lg:hidden"
+              >
+                {documents.map((doc) => {
+                  const Icon = DOC_ICONS[doc.icon];
+                  return (
+                    <li key={doc.file}>
+                      <a
+                        href={publicHref(doc.file)}
+                        target="_blank"
+                        rel="noopener"
+                        className="group flex h-full items-center justify-center gap-2 px-2 py-2 text-left transition-colors hover:bg-bg-alt sm:gap-3 sm:py-3"
+                      >
+                        <Icon aria-hidden className="hidden size-5 shrink-0 text-accent min-[360px]:block sm:size-6" />
+                        <span className="min-w-0">
+                          <span className="block text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-accent sm:text-[0.6875rem]">
+                            View PDF
+                          </span>
+                          <span className="block font-serif text-[0.9375rem] font-medium leading-tight text-ink sm:text-xl">
+                            <span className="sm:hidden">{doc.short}</span>
+                            <span className="hidden sm:inline">{doc.title}</span>
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-4 shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                      </a>
+                    </li>
+                  );
+                })}
+              </motion.ul>
 
-          {/* Wide screens, right rail: who can enter, and how long is left */}
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="show"
-            className="hidden flex-col items-end gap-5 lg:order-3 lg:flex xl:gap-7"
-          >
-            <motion.div
-              variants={rise}
-              className="w-full max-w-xs overflow-hidden rounded-3xl border border-line bg-surface/80 text-center shadow-card backdrop-blur-sm"
-            >
-              <p className="flex items-center justify-center gap-2 bg-brand px-4 py-2.5 text-xs font-bold uppercase tracking-[0.26em] text-on-brand">
-                <GraduationCap aria-hidden className="size-4" />
-                {hero.eligibility.label}
-              </p>
-              <div className="flex items-center justify-center gap-2.5 px-3 py-4">
-                <span className="font-serif text-2xl font-medium leading-none whitespace-nowrap text-ink xl:text-3xl">
-                  {hero.eligibility.value}
-                </span>
-                <span className="rounded-full bg-gold-300 px-2.5 py-1 text-xs font-extrabold text-forest-950">
-                  {hero.eligibility.board}
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.div variants={rise} className="flex w-full max-w-xs justify-center">
-              <Countdown />
-            </motion.div>
-          </motion.div>
+              {/* Wide screens, right rail: the results PDFs */}
+              <motion.div
+                variants={stagger}
+                initial="hidden"
+                animate="show"
+                className="hidden flex-col items-end lg:order-3 lg:flex"
+              >
+                <motion.div
+                  variants={rise}
+                  className="w-full max-w-sm overflow-hidden rounded-3xl border border-line bg-surface/80 shadow-card backdrop-blur-sm"
+                >
+                  <p className="flex items-center justify-center gap-2 bg-brand px-4 py-2.5 text-xs font-bold uppercase tracking-[0.26em] text-on-brand">
+                    <FileText aria-hidden className="size-4" />
+                    Level 1 results
+                  </p>
+                  <ul className="divide-y divide-line">
+                    {documents.map((doc) => {
+                      const Icon = DOC_ICONS[doc.icon];
+                      return (
+                        <li key={doc.file}>
+                          <a
+                            href={publicHref(doc.file)}
+                            target="_blank"
+                            rel="noopener"
+                            className="group flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-bg-alt xl:py-4"
+                          >
+                            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-bg-alt text-brand transition-colors group-hover:bg-brand group-hover:text-on-brand">
+                              <Icon aria-hidden className="size-5" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-serif text-[1.0625rem] font-medium leading-tight text-ink xl:text-xl">
+                                {doc.title}
+                              </span>
+                              <span className="mt-0.5 block text-xs text-muted">{doc.note} · PDF</span>
+                            </span>
+                            <ArrowUpRight
+                              aria-hidden
+                              className="size-5 shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </motion.div>
+              </motion.div>
+            </>
+          )}
         </div>
       </div>
 

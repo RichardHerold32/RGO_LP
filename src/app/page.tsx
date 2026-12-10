@@ -3,6 +3,7 @@ import { DatesCalendar } from "@/components/DatesCalendar";
 import { Faq } from "@/components/Faq";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Footer } from "@/components/Footer";
+import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { Instructions } from "@/components/Instructions";
 import { Journey } from "@/components/Journey";
@@ -12,6 +13,7 @@ import { Prizes } from "@/components/Prizes";
 import { Puzzles } from "@/components/Puzzles";
 import { Register } from "@/components/Register";
 import { Syllabus } from "@/components/Syllabus";
+import { ResultChecker } from "@/results/ResultChecker";
 
 export default function Home() {
   return (
@@ -22,6 +24,7 @@ export default function Home() {
         <Instructions />
         <DatesCalendar />
         <About />
+        <Gallery />
         <Journey />
         <Prizes />
         <Puzzles />
@@ -32,6 +35,7 @@ export default function Home() {
       <Footer />
       <FloatingActions />
       <MilestonePopup />
+      <ResultChecker />
     </>
   );
 }

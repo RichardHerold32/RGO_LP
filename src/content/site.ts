@@ -63,6 +63,37 @@ export const milestone = {
   dismiss: "Continue",
 };
 
+/**
+ * Photos from the Level 1 test. Files live in `public/<folder>/`; the grid uses the small
+ * copies in `public/<folder>/thumbs/` (make them with `npm run thumbs -- public/<folder>`).
+ * `tile` sets the photo's size in the grid: "big" is 2×2 cells, "wide" is 2×1, the rest 1×1.
+ * `anchor: "top"` keeps the top of a photo in view when the tile crops it.
+ * The order below fills the grid without gaps; keep the pattern when adding photos.
+ */
+export const gallery = {
+  eyebrow: "Level 1 · 9 December 2026",
+  title: "Level 1, in pictures",
+  lead: "Students across the DPS & Pallavi Group of Schools took the Level 1 online test in their own school computer labs on Wednesday, 9 December.",
+  folder: "RGO_2026_Level1_Best_Photos",
+  photos: [
+    { file: "RGO2026_Level1_Best_01.jpg", width: 1800, height: 1350, tile: "big", alt: "Students taking the Level 1 online test in a computer lab, with the RGO 2026 title slide on the projector screen" },
+    { file: "RGO2026_Level1_Best_03.jpg", width: 1800, height: 1012, alt: "Rows of students answering Level 1 questions on lab computers while a teacher supervises" },
+    { file: "RGO2026_Level1_Best_04.jpg", width: 1800, height: 1354, alt: "Three students working on the Level 1 test at desktop computers" },
+    { file: "RGO2026_Level1_Best_05.jpg", width: 1800, height: 810, tile: "wide", alt: "A large lab of blue workstations with students taking the Level 1 test" },
+    { file: "RGO2026_Level1_Best_06.jpg", width: 1800, height: 811, tile: "wide", alt: "Students answering on-screen questions in a lab with red chairs" },
+    { file: "RGO2026_Level1_Best_14.jpg", width: 1800, height: 1012, tile: "big", alt: "A teacher invigilating as students answer Level 1 questions at blue desks" },
+    { file: "RGO2026_Level1_Best_07.jpg", width: 1800, height: 811, alt: "Students at a row of computers working through the Level 1 questions, rough sheets beside them" },
+    { file: "RGO2026_Level1_Best_08.jpg", width: 1800, height: 811, alt: "Students taking the test in a lab with green chairs as a teacher watches over the room" },
+    { file: "RGO2026_Level1_Best_10.jpg", width: 1800, height: 1350, tile: "big", alt: "A wide view of a computer lab full of students taking the Level 1 test" },
+    { file: "RGO2026_Level1_Best_09.jpg", width: 1800, height: 811, tile: "wide", alt: "Students in a lab with red chairs, focused on the multiple-choice questions on screen" },
+    { file: "RGO2026_Level1_Best_11.jpg", width: 1800, height: 1350, alt: "Students at green desks answering a geometry question on screen" },
+    { file: "RGO2026_Level1_Best_12.jpg", width: 1800, height: 1012, alt: "Students in a lab with green chairs taking the Level 1 online test" },
+    { file: "RGO2026_Level1_Best_02.jpg", width: 1800, height: 1350, tile: "wide", alt: "A computer lab during the Level 1 test, with the Ramanujan Ganit Olympiad slide projected at the front" },
+    { file: "RGO2026_Level1_Best_16_Avis.jpg", width: 1800, height: 1800, tile: "big", anchor: "top", alt: "Collage from the Avis branch: students taking the Level 1 test at their lab computers" },
+    { file: "RGO2026_Level1_Best_15.jpg", width: 1800, height: 1012, tile: "wide", alt: "A modern computer lab with yellow chairs during the Level 1 test" },
+  ] as { file: string; width: number; height: number; tile?: "big" | "wide"; anchor?: "top"; alt: string }[],
+};
+
 /** What students need to know on the day of the Level 1 online test. */
 export const instructions = {
   eyebrow: "Level 1 · Online test",
@@ -410,8 +441,6 @@ export const register = {
     label: "Register Now",
     closed: "Registrations Closed",
     detailsLabel: "Registration info",
-    examLabel: "Start Level 1",
-    examUrl: "https://rgo-exam.k-innovative.com/",
   },
   /**
    * The online registration form. NOT IN USE: the fee is collected at school, so the form is
@@ -567,6 +596,6 @@ export const footer = {
   coordinationLabel: "R&R Department Event Coordination",
   coordinators: [
     { name: "Mr. Santhosh", phone: "9542223383" },
-    { name: "Venkatesh", phone: "9281161882" },
+    { name: "Mr. Venkatesh", phone: "9281161882" },
   ],
 };
