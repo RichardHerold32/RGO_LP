@@ -53,7 +53,13 @@ export type ResultRound = {
   /** Shown when the number is on the list with a qualifying status. */
   qualified: { title: string; text: string; next: NextStep[]; note: string };
   /** Shown when the number is not on the list (or its status is not a qualifying one). */
-  notQualified: { title: string; text: string; note: string };
+  notQualified: {
+    title: string;
+    text: string;
+    note: string;
+    /** Optional closing line shown last, e.g. "Better luck in RGO 2027!" */
+    signoff?: string;
+  };
 
   /** Statuses that count as qualified. Default: any status that starts with "Qualified". */
   isQualified?: (status: string) => boolean;

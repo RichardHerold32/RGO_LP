@@ -43,9 +43,10 @@ export const level1: ResultRound = {
     note: "Revise your textbook exercises and keep practising puzzles. All the best!",
   },
   notQualified: {
-    title: "Not on the Level 2 list",
-    text: "This registration number is not on the list of students who qualified for Level 2.",
-    note: "Please check that the number matches your e-hall ticket. If it does, you have not qualified this time, but thank you for taking part. Every student who took Level 1 receives an e-certificate.",
+    title: "Not qualified",
+    text: "Sorry, you have not qualified for Level 2 this time. Thank you for taking part in RGO 2026.",
+    note: "Typed the wrong number? Check your e-hall ticket and try again.",
+    signoff: "Better luck in RGO 2027!",
   },
 
   loadTable: () => import("./level-1.students"),

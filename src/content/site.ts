@@ -32,7 +32,6 @@ export const hero = {
   partOfPrefix: "Part of",
   partOf: "Ganit Utsav 2026 – A Tribute to Ramanujan",
   eligibility: { label: "Eligibility", value: "Grades 6 · 7 · 8", board: "CBSE" },
-  secondaryCta: { label: "Instructions", href: "#instructions" },
   ctaNote: "Register by 8 December 2026 · ₹100/- per student, payable at school",
   portrait: {
     alt: "Sketch portrait of Srinivasa Ramanujan",

@@ -239,23 +239,13 @@ export function Hero() {
                 className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-brand py-2 pl-5 pr-2 text-center text-[0.9375rem] font-bold whitespace-nowrap text-on-brand shadow-[0_16px_36px_-14px_rgb(6_53_40/0.7)] transition-transform hover:-translate-y-0.5 max-[359px]:pr-5 sm:min-h-14 sm:pl-7 sm:pr-2.5 sm:text-base lg:min-h-12 lg:pl-5 lg:pr-2 xl:min-h-14 xl:pl-7 xl:pr-2.5"
               >
                 {result ? (
-                  <>
-                    {/* The full label on tablets, where the row has room; the short one elsewhere */}
-                    <span className="sm:max-lg:hidden">{result.button.short}</span>
-                    <span className="hidden sm:max-lg:inline">{result.button.label}</span>
-                  </>
+                  <span>{result.button.label}</span>
                 ) : (
                   <span>{registrationClosed ? register.portal.detailsLabel : register.portal.label}</span>
                 )}
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 transition-transform group-hover:translate-x-0.5 max-[359px]:hidden sm:size-9 lg:size-8 xl:size-9 dark:bg-forest-950 dark:text-gold-300">
                   <ArrowRight aria-hidden className="size-4" />
                 </span>
-              </a>
-              <a
-                href={hero.secondaryCta.href}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-brand/30 px-4 text-sm font-bold whitespace-nowrap text-brand transition-colors hover:border-brand sm:min-h-14 sm:px-6 sm:text-[0.9375rem] lg:min-h-12 lg:px-4 lg:text-sm xl:min-h-14 xl:px-6 xl:text-[0.9375rem]"
-              >
-                {hero.secondaryCta.label}
               </a>
             </motion.div>
             {note && (

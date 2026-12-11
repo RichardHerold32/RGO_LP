@@ -305,6 +305,11 @@ function NotQualifiedResult({ round, regNo }: { round: ResultRound; regNo: strin
       </p>
       <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted sm:text-base">{round.notQualified.text}</p>
       <p className="mt-3 text-sm leading-relaxed text-muted">{round.notQualified.note}</p>
+      {round.notQualified.signoff && (
+        <p className="mt-5 border-t border-line pt-4 font-serif text-xl font-medium italic text-brand sm:text-2xl">
+          {round.notQualified.signoff}
+        </p>
+      )}
     </>
   );
 }
