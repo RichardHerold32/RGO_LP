@@ -83,7 +83,7 @@ export const hero = {
 export const level2Exam = {
   startsAt: "2026-12-14T10:30:00+05:30",
   endsAt: "2026-12-14T12:00:00+05:30",
-  url: "https://rgo-exam.k-innovative.com/",
+  url: "https://rrganitutsav.in",
   button: "Start Level 2",
   buttonLabel: "Start the Ramanujan Ganit Olympiad Level 2 online test",
   /** The hero's third button: it scrolls to the Level 2 instructions section. */
