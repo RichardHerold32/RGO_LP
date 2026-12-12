@@ -6,6 +6,7 @@ import { type KeyboardEvent, useRef, useState } from "react";
 import { syllabus } from "@/content/site";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
+import { GradePapers } from "./Papers";
 import { Reveal } from "./ui/Reveal";
 import { Container, SectionHeading } from "./ui/Section";
 
@@ -59,7 +60,7 @@ export function Syllabus() {
   return (
     <section id="syllabus" className="bg-bg-alt py-16 sm:py-20 lg:py-28">
       <Container>
-        <SectionHeading index="06" eyebrow={syllabus.eyebrow} title={syllabus.title} lead={syllabus.lead} />
+        <SectionHeading index="07" eyebrow={syllabus.eyebrow} title={syllabus.title} lead={syllabus.lead} />
 
         <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
           {/* Grade dial: each ring fills as topics are marked revised */}
@@ -202,6 +203,9 @@ export function Syllabus() {
                   );
                 })}
               </ul>
+
+              {/* Level 2 syllabus and mock paper of the chosen grade */}
+              <GradePapers grade={current.grade} />
             </div>
 
             <p className="mt-5 flex items-start gap-3 rounded-3xl border border-dashed border-gold-500 px-5 py-4 text-[0.9375rem] leading-relaxed text-ink">

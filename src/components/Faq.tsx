@@ -34,7 +34,7 @@ export function Faq() {
           {/* Questions */}
           <div>
             <SectionHeading
-              index="08"
+              index="09"
               eyebrow={faq.eyebrow}
               title={faq.title}
               lead={faq.lead}

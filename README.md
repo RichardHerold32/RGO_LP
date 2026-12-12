@@ -34,7 +34,7 @@ To deploy, upload the contents of `out/` to any static host.
 
 ## Registration
 
-The fee is collected at school. While registration is open, Register Now buttons scroll to the school payment instructions. At 12:30 PM IST on 8 December 2026 the countdown reads “Registrations Closed” and the hero button changes to the result check (see below). The navigation and mobile edge links continue to show registration information.
+The fee is collected at school. While registration is open, Register Now buttons scroll to the school payment instructions. After 12:30 PM IST on 8 December 2026 (registration closing) the hero shows a **Start Level 2** button linking to the exam portal, a **Check Level 1 Result** button (see below), a Level 2 countdown and the Level 1 results PDFs. These stay on screen on every hero slide. The navigation and mobile edge links continue to show registration information.
 
 ## Results
 
@@ -67,7 +67,16 @@ Dates that drive live behaviour (the countdown, the Upcoming / Today / Completed
 
 - `calendar.events` — the days marked on the December calendar
 - `journey.steps[].day` — the day of each level
-- `register.fee.opens` / `closes` — the opening day and exact closing timestamp. The countdown and hero use the same closing timestamp.
+- `register.fee.opens` / `closes` — the opening day and exact closing timestamp. The hero switches from registration to the Level 2 buttons at the closing timestamp.
+- `level2Exam` — the Level 2 start and end times (IST), the exam portal `url`, and the hero's button, countdown and note text. Before `startsAt` the hero counts down; between `startsAt` and `endsAt` it shows the “live” text; after `endsAt` the “over” text.
+
+The hero is a slider: slide 1 is the Olympiad title and portrait, and the photo slides come from `hero.slides` (photo, alt text and words). Photos used there are left out of the gallery so they are not shown twice. The section right below the hero (`instructions`) holds the Level 2 information for students in three cards. The first is an exam pass (`pass`, `facts`, `details`). The second has the exam-day steps and what to bring. The third holds the reference parts (paper pattern, how to answer, syllabus, key dates): side tabs on desktop, a tap-to-open list on phones and tablets. Keep `details` at five rows, because the last row spans two columns to fill the grid.
+
+**Welcome poster (preloader).** `src/components/Preloader.tsx` covers the page while it loads, then lifts like a curtain. A gold arc circles the RGO seal and a percentage counts up; it reaches 100% when the page has really finished loading, and the poster then lifts by itself (the Escape key skips it). It stays at least `PRELOADER_MS` and at most `PRELOADER_MAX_MS`, both in `src/lib/preloader.ts`. Its words are in `preloader` in `src/content/site.ts`: change `level` and `facts` (date, time, venue) when the next level starts. All of it shows on any screen without scrolling: sizes are in poster units that scale with the screen, and there are three layouts (one column for phones and tablets, a larger one for desktops, two columns for a phone held sideways), see `.preloader` in `src/app/globals.css`. If you add or remove a line, adjust that layout's `--h` there. The two school crests are `public/logos/dps.png` and `public/logos/pallavi.png`; replace them with sharper files of the same names if you have them. The poster is skipped for anyone who opens a result link (`#result`), and the milestone pop-up and the hero slider wait until it has lifted.
+
+**Grand Finale (Ramanujan Math Quest).** `src/components/MathQuest.tsx` is the section after Levels (`#finale`, "Finale" in the menu). It carries on from the welcome poster: what the three names mean (festival, olympiad, finale), the way to the finale, the six qualities the quiz looks for, and a poster-style card for the day itself. Its words are in `quest` in `src/content/site.ts`. When the reporting time and the quiz format are known, set that fact's `value` and `note` in `quest.finale.facts` and remove its `pending` line.
+
+**Syllabus and mock papers.** The PDFs live in `public/docs/Syllabus/` and `public/docs/model_papers/` (folder names are case-sensitive on the live server). They show in the "What to prepare" section, under the topics of the grade that is selected (`GradePapers` in `src/components/Papers.tsx`); the list is `papers` in `src/content/site.ts`. To replace a paper, keep its file name; to add a grade or a kind of paper, edit `papers`. Each paper has a View and a Download button: on desktop View opens the PDF in a pop-up, on phones and tablets it opens in a new tab. Links to the papers use `#papers`.
 
 The Level 1 photo gallery is listed under `gallery` in the same file, with the photos in `public/RGO_2026_Level1_Best_Photos/`. The grid shows small copies from its `thumbs/` sub-folder; after adding or replacing photos, run `npm run thumbs -- public/RGO_2026_Level1_Best_Photos` to remake them. Full-size photos load only when one is opened.
 

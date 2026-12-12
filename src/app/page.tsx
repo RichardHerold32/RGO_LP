@@ -7,8 +7,10 @@ import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { Instructions } from "@/components/Instructions";
 import { Journey } from "@/components/Journey";
+import { MathQuest } from "@/components/MathQuest";
 import { MilestonePopup } from "@/components/MilestonePopup";
 import { Navbar } from "@/components/Navbar";
+import { Preloader } from "@/components/Preloader";
 import { Prizes } from "@/components/Prizes";
 import { Puzzles } from "@/components/Puzzles";
 import { Register } from "@/components/Register";
@@ -18,6 +20,7 @@ import { ResultChecker } from "@/results/ResultChecker";
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Navbar />
       <main id="main">
         <Hero />
@@ -26,6 +29,7 @@ export default function Home() {
         <About />
         <Gallery />
         <Journey />
+        <MathQuest />
         <Prizes />
         <Puzzles />
         <Syllabus />

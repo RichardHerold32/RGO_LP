@@ -19,7 +19,7 @@ export function Prizes() {
 
       <Container>
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow={prizes.eyebrow}
           title={prizes.title}
           lead={prizes.lead}

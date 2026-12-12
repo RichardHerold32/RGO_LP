@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { site } from "@/content/site";
+import { RESULT_HASH } from "@/results";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -42,7 +43,8 @@ export const viewport: Viewport = {
 
 // The site opens in the light theme. Dark is used only when the visitor picked it with the
 // toggle before. Runs before first paint so a saved dark theme never flashes light.
-const themeScript = `(function(){var d=document.documentElement;try{d.dataset.theme=localStorage.getItem('rgo-theme')==='dark'?'dark':'light'}catch(e){d.dataset.theme='light'}})();`;
+// A visitor who came to check a result also skips the welcome poster (see Preloader.tsx).
+const themeScript = `(function(){var d=document.documentElement;try{d.dataset.theme=localStorage.getItem('rgo-theme')==='dark'?'dark':'light'}catch(e){d.dataset.theme='light'}if(location.hash==='${RESULT_HASH}')d.dataset.preloader='skip'})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -56,9 +58,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Browser extensions add their own scripts to <head> before React starts, and React can
             then compare this one against theirs. The script has already run, so stay quiet. */}
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Without JavaScript nothing animates in, so show everything straight away. */}
+        {/* Without JavaScript nothing animates in, so show everything straight away (and no
+            welcome poster, which needs JavaScript to lift). */}
         <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important;height:auto!important}`}</style>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important;height:auto!important}.preloader{display:none}`}</style>
         </noscript>
       </head>
       <body className="min-h-dvh">

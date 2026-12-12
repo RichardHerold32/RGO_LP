@@ -38,7 +38,7 @@ export function Register() {
       </div>
 
       <Container>
-        <SectionHeading index="07" eyebrow={register.eyebrow} title={register.title} tone="gold" />
+        <SectionHeading index="08" eyebrow={register.eyebrow} title={register.title} tone="gold" />
 
         {/* Three steps on one path */}
         <ol className="relative grid gap-8 md:grid-cols-3 md:gap-10">

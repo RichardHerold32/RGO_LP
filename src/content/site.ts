@@ -3,8 +3,8 @@
  * Text is taken from the original single-file page in the project root.
  */
 
-/** A run of text; `{ b: "…" }` marks a bold segment. */
-export type Rich = (string | { b: string })[];
+/** A run of text; `{ b: "…" }` marks a bold segment and `{ link: "…", href: "#id" }` a link. */
+export type Rich = (string | { b: string } | { link: string; href: string })[];
 
 export const site = {
   title: "RGO 2026 · Ramanujan Ganit Olympiad",
@@ -16,7 +16,9 @@ export const site = {
 
 export const nav = [
   { id: "about", label: "About" },
+  { id: "gallery", label: "Gallery" },
   { id: "levels", label: "Levels" },
+  { id: "finale", label: "Finale" },
   { id: "prizes", label: "Prizes" },
   { id: "puzzles", label: "Puzzles" },
   { id: "syllabus", label: "Syllabus" },
@@ -46,10 +48,51 @@ export const hero = {
     "π",
     "∞",
   ],
+  /**
+   * Photo slides that follow the main hero slide. The buttons, the Level 2 countdown and the
+   * results PDFs stay on screen on every slide. `photo` is a file in `gallery.folder`; these
+   * photos are kept out of the gallery grid so they are not shown twice.
+   */
+  slides: [
+    {
+      photo: "RGO2026_Level1_Best_14.jpg",
+      alt: "A teacher invigilating as students answer Level 1 questions at blue desks",
+      eyebrow: "Level 1 · 9 December 2026",
+      title: "Level 1, done and dusted",
+      lead: "Students across our schools took the 60-minute online test in their own computer labs.",
+      link: { label: "See the gallery", href: "#gallery" },
+    },
+    {
+      photo: "RGO2026_Level1_Best_01.jpg",
+      alt: "Students taking the Level 1 online test in a computer lab, with the RGO 2026 title slide on the projector screen",
+      eyebrow: "Results are out",
+      title: "On to Level 2",
+      lead: "The top 100 of each grade sit the Level 2 online examination on Monday, 14 December.",
+    },
+  ] as {
+    photo: string;
+    alt: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    link?: { label: string; href: string };
+  }[],
 };
 
-export const countdown = {
-  label: "Registration closes in",
+/** The Level 2 online test: the hero's Start Level 2 button and countdown. Times are IST. */
+export const level2Exam = {
+  startsAt: "2026-12-14T10:30:00+05:30",
+  endsAt: "2026-12-14T12:00:00+05:30",
+  url: "https://rgo-exam.k-innovative.com/",
+  button: "Start Level 2",
+  buttonLabel: "Start the Ramanujan Ganit Olympiad Level 2 online test",
+  /** The hero's third button: it scrolls to the Level 2 instructions section. */
+  instructions: { label: "Level 2 Instructions", short: "Instructions", href: "#instructions" },
+  when: "Level 2 · 14 Dec · 10:30 am",
+  countdownLabel: "Level 2 starts in",
+  live: "Level 2 is live · ends 12:00 noon",
+  over: "Level 2 is over · results soon",
+  note: "Report to your school computer lab by 10:15 am · log in with your Level 1 registration number",
 };
 
 /** The pop-up that celebrates the registration milestone. Shown on every page load. */
@@ -75,84 +118,362 @@ export const gallery = {
   lead: "Students across the DPS & Pallavi Group of Schools took the Level 1 online test in their own school computer labs on Wednesday, 9 December.",
   folder: "RGO_2026_Level1_Best_Photos",
   photos: [
-    { file: "RGO2026_Level1_Best_01.jpg", width: 1800, height: 1350, tile: "big", alt: "Students taking the Level 1 online test in a computer lab, with the RGO 2026 title slide on the projector screen" },
+    { file: "RGO2026_Level1_Best_10.jpg", width: 1800, height: 1350, tile: "big", alt: "A wide view of a computer lab full of students taking the Level 1 test" },
     { file: "RGO2026_Level1_Best_03.jpg", width: 1800, height: 1012, alt: "Rows of students answering Level 1 questions on lab computers while a teacher supervises" },
     { file: "RGO2026_Level1_Best_04.jpg", width: 1800, height: 1354, alt: "Three students working on the Level 1 test at desktop computers" },
     { file: "RGO2026_Level1_Best_05.jpg", width: 1800, height: 810, tile: "wide", alt: "A large lab of blue workstations with students taking the Level 1 test" },
     { file: "RGO2026_Level1_Best_06.jpg", width: 1800, height: 811, tile: "wide", alt: "Students answering on-screen questions in a lab with red chairs" },
-    { file: "RGO2026_Level1_Best_14.jpg", width: 1800, height: 1012, tile: "big", alt: "A teacher invigilating as students answer Level 1 questions at blue desks" },
     { file: "RGO2026_Level1_Best_07.jpg", width: 1800, height: 811, alt: "Students at a row of computers working through the Level 1 questions, rough sheets beside them" },
     { file: "RGO2026_Level1_Best_08.jpg", width: 1800, height: 811, alt: "Students taking the test in a lab with green chairs as a teacher watches over the room" },
-    { file: "RGO2026_Level1_Best_10.jpg", width: 1800, height: 1350, tile: "big", alt: "A wide view of a computer lab full of students taking the Level 1 test" },
+    { file: "RGO2026_Level1_Best_16_Avis.jpg", width: 1800, height: 1800, tile: "big", anchor: "top", alt: "Collage from the Avis branch: students taking the Level 1 test at their lab computers" },
     { file: "RGO2026_Level1_Best_09.jpg", width: 1800, height: 811, tile: "wide", alt: "Students in a lab with red chairs, focused on the multiple-choice questions on screen" },
+    { file: "RGO2026_Level1_Best_02.jpg", width: 1800, height: 1350, tile: "wide", alt: "A computer lab during the Level 1 test, with the Ramanujan Ganit Olympiad slide projected at the front" },
     { file: "RGO2026_Level1_Best_11.jpg", width: 1800, height: 1350, alt: "Students at green desks answering a geometry question on screen" },
     { file: "RGO2026_Level1_Best_12.jpg", width: 1800, height: 1012, alt: "Students in a lab with green chairs taking the Level 1 online test" },
-    { file: "RGO2026_Level1_Best_02.jpg", width: 1800, height: 1350, tile: "wide", alt: "A computer lab during the Level 1 test, with the Ramanujan Ganit Olympiad slide projected at the front" },
-    { file: "RGO2026_Level1_Best_16_Avis.jpg", width: 1800, height: 1800, tile: "big", anchor: "top", alt: "Collage from the Avis branch: students taking the Level 1 test at their lab computers" },
     { file: "RGO2026_Level1_Best_15.jpg", width: 1800, height: 1012, tile: "wide", alt: "A modern computer lab with yellow chairs during the Level 1 test" },
   ] as { file: string; width: number; height: number; tile?: "big" | "wide"; anchor?: "top"; alt: string }[],
 };
 
-/** What students need to know on the day of the Level 1 online test. */
-export const instructions = {
-  eyebrow: "Level 1 · Online test",
-  title: "Instructions for students",
-  lead: [
-    "Get ready for the ",
-    { b: "Ramanujan Ganit Olympiad – Level 1" },
-    "! Please read these instructions carefully.",
-  ] satisfies Rich,
+/**
+ * The welcome poster shown while the page loads (src/components/Preloader.tsx).
+ * It always shows the level that is on now; change `level` and `facts` when the next one starts.
+ */
+export const preloader = {
+  logos: {
+    left: { file: "logos/dps.png", alt: "Delhi Public School" },
+    right: { file: "logos/pallavi.png", alt: "Pallavi Group of Schools" },
+  },
+  festival: "Ganit Utsav 2026",
+  olympiad: "Ramanujan Ganit Olympiad (RGO) 2026",
+  level: "Level 02 · Ongoing",
+  title: ["Ramanujan", "Math Quest"],
+  year: "2026",
+  strap: "The Grand Quiz Challenge",
+  tagline: "Think Fast. Think Deep. Think Mathematical.",
+  caption: "Where Mathematical Minds Meet the Ultimate Challenge!",
   facts: [
-    { value: "60", label: "Minutes" },
-    { value: "25", label: "Questions (MCQ)" },
-    { value: "100", label: "Marks" },
-    { value: "0", label: "Negative marks" },
-  ],
-  before: {
-    title: "Before the test",
-    items: [
-      ["Know your ", { b: "time slot" }, " in the computer lab (your class teacher will tell you)."],
-      [
-        "Write your ",
-        { b: "Login ID and Password in your school diary" },
-        " and bring the diary with you to the computer lab.",
-      ],
-      ["Bring a ", { b: "pen/pencil" }, ". Rough paper is for any working you need to do."],
-    ] satisfies Rich[],
+    { icon: "calendar", label: "Date", value: "Monday, 14 December 2026" },
+    { icon: "clock", label: "Time", value: "10:30 am – 12:00 noon" },
+    { icon: "pin", label: "Venue", value: "Your school computer lab" },
+  ] satisfies { icon: "calendar" | "clock" | "pin"; label: string; value: string }[],
+  identity: { lead: "1729 = 1³ + 12³ = ", gold: "9³ + 10³" },
+  identityNote: [
+    "The taxicab number – the smallest number that is the sum of two cubes in two different ways. A tribute to ",
+    { b: "Srinivasa Ramanujan (1887–1920)" },
+    ".",
+  ] satisfies Rich,
+  watermark: "1729",
+  loading: "Loading",
+  ready: "Ready",
+};
+
+/**
+ * Level 2 syllabus and mock papers, one set for each grade, shown with that grade's topics
+ * in the "What to prepare" section. The files live in `public/docs/` (folder names are
+ * case-sensitive on the live server).
+ */
+export const papers = {
+  eyebrow: "Level 2 papers",
+  title: "Syllabus and mock paper",
+  lead: "View a paper here, or download it to print and practise.",
+  view: "View",
+  download: "Download",
+  openInNewTab: "Open in new tab",
+  kinds: {
+    syllabus: { label: "Syllabus and pattern", note: "Topics and question types" },
+    mock: { label: "Model / mock paper", note: "Practice paper in the Level 2 format" },
   },
-  during: {
-    title: "During the test",
-    items: [
-      [
-        "Sit at the system given to you and ",
-        { b: "log in using your Login ID and Password" },
-        ". Ask the teacher if you need help with logging in.",
-      ],
-      ["Read every question carefully. Use the rough paper for your working."],
-      ["There is ", { b: "no negative marking" }, ", so attempt ", { b: "every" }, " question."],
-      [{ b: "No calculators or books" }, " are allowed in the lab."],
-      [
-        "Keep an eye on the timer and click ",
-        { b: "Submit" },
-        " before you leave. Hand over your rough sheets to the teacher.",
-      ],
-    ] satisfies Rich[],
-  },
-  next: {
-    title: "What next?",
-    text: [
-      "The ",
-      { b: "top 100 students of each grade" },
-      " move to ",
-      { b: "Level 2 (Monday, 14 December)" },
-      ". Results will be announced on ",
-      { b: "10 December" },
-      ".",
-    ] satisfies Rich,
-    dates: [
-      { label: "Results", date: "10 Dec" },
-      { label: "Level 2", date: "14 Dec" },
+  grades: [6, 7, 8].map((grade) => ({
+    grade,
+    docs: [
+      { kind: "syllabus" as const, file: `docs/Syllabus/RGO_2026_Level2_Syllabus_and_Pattern_Grade${grade}.pdf` },
+      { kind: "mock" as const, file: `docs/model_papers/RGO_2026_Level2_Model_Mock_Paper_Grade${grade}.pdf` },
     ],
+  })),
+};
+
+/**
+ * Level 2 – Information for Students (the section right below the hero).
+ * The cards at the top are always open; `tabs` holds the reference material.
+ */
+export const instructions = {
+  eyebrow: "Level 2 · Monday, 14 December 2026",
+  title: "Level 2 – Information for students",
+  lead: [
+    "Congratulations on qualifying for Level 2 of ",
+    { b: "Ganit Utsav 2026 – A Tribute to Ramanujan" },
+    "! Level 2 is an online test of ",
+    { b: "25 questions in 90 minutes" },
+    ", held on ",
+    { b: "Monday, 14 December 2026" },
+    " in your school computer lab. Please read this note carefully. A ",
+    { b: "mock paper" },
+    " for each grade is ready under ",
+    { link: "What to prepare", href: "#papers" },
+    " for your reference before the exam.",
+  ] satisfies Rich,
+  /** The "exam pass" card: when, the three times that matter, and the paper in numbers. */
+  pass: {
+    label: "Your Level 2 exam",
+    day: "14",
+    weekday: "Monday",
+    month: "December 2026",
+    venue: "Your own school – computer lab",
+    timeline: [
+      { time: "10:15 am", what: "Report to the computer lab and log in" },
+      { time: "10:30 am", what: "Test link opens sharp – start when told" },
+      { time: "12:00 noon", what: "Test link expires – paper submits itself" },
+    ],
+  },
+  facts: [
+    { value: "90", label: "Minutes", note: "10:30 am – 12:00 noon" },
+    { value: "25", label: "Questions", note: "9 question types" },
+    { value: "100", label: "Marks", note: "4 marks a question" },
+    { value: "+4/−1", label: "Marking", note: "0 for a question not answered" },
+  ],
+  /** Laid out 2 or 3 to a row; the last one spans two columns, so keep five rows. */
+  details: {
+    title: "Good to know",
+    rows: [
+      {
+        icon: "users",
+        label: "Who writes",
+        value: ["Students who qualified for Level 2 in Grades 6, 7 and 8 (each grade ranked separately)"],
+      },
+      { icon: "monitor", label: "Mode", value: ["Online, in your own school’s computer lab"] },
+      {
+        icon: "file",
+        label: "Mock paper",
+        value: [
+          "A mock paper for each grade is ready – ",
+          { link: "view or download it", href: "#papers" },
+          " under “What to prepare”",
+        ],
+      },
+      {
+        icon: "key",
+        label: "Login details",
+        value: [
+          { b: "Registration number" },
+          " – same as Level 1 · ",
+          { b: "Password" },
+          " – new for Level 2 (shared through your school)",
+        ],
+      },
+      {
+        icon: "trophy",
+        label: "Next stage",
+        value: [
+          "Top students of each grade go to the ",
+          { b: "Grand Finale quiz" },
+          " on Tuesday, 22 December 2026 (National Mathematics Day) at DPS Nacharam",
+        ],
+      },
+    ] satisfies { icon: "users" | "monitor" | "key" | "file" | "trophy"; label: string; value: Rich }[],
+  },
+  bring: {
+    title: "What to bring",
+    items: [
+      [
+        "Your ",
+        { b: "school diary" },
+        " with your registration number (same as Level 1) and your new Level 2 password written in it",
+      ],
+      ["Your ", { b: "school ID card" }],
+      [
+        { b: "Rough sheets" },
+        " will be given to you for your working. Hand them over to the school observer at the end of the exam.",
+      ],
+    ] satisfies Rich[],
+  },
+  examDay: {
+    title: "Exam-day instructions",
+    items: [
+      [
+        "Report to your school computer lab by ",
+        { b: "10:15 am on Monday, 14 December" },
+        ", with your school diary (password written in it) and school ID card.",
+      ],
+      [
+        { b: "Log in by 10:15 am" },
+        " with your registration number (same as Level 1) and your new Level 2 password. Keep your password private.",
+      ],
+      [
+        "The test link opens at ",
+        { b: "10:30 am sharp" },
+        " and expires at ",
+        { b: "12:00 noon" },
+        ". Click “Start test in full screen” only when the invigilator tells you to.",
+      ],
+      [
+        { b: "Do not leave the test window or exit full screen." },
+        " After two warnings, the next one submits your paper automatically.",
+      ],
+      [
+        "Click ",
+        { b: "“Submit test”" },
+        " when you finish. When the time is up, the paper is submitted automatically.",
+      ],
+      ["Write your working on the rough sheets and hand them over to the school observer before you leave."],
+      ["If you forget your password, tell your ", { b: "School Coordinator" }, " at once."],
+    ] satisfies Rich[],
+  },
+  tabs: {
+    label: "More about the Level 2 paper",
+    title: "Know the paper",
+    pattern: {
+      tab: "Paper pattern",
+      blurb: "25 questions across 9 types",
+      columns: ["Question type", "No.", "Topics"],
+      rows: [
+        { type: "Multiple choice (one correct answer)", count: 8, topics: "Whole grade syllabus" },
+        { type: "Multiple correct answers", count: 2, topics: "Whole grade syllabus" },
+        { type: "Assertion and reason", count: 2, topics: "Geometry, Algebra" },
+        { type: "Statement type", count: 2, topics: "Number system, Mensuration" },
+        { type: "Matrix match", count: 2, topics: "Whole grade syllabus" },
+        { type: "Integer type (answer is a whole number)", count: 2, topics: "Whole grade syllabus" },
+        {
+          type: "PISA type (real-life situations)",
+          count: 4,
+          topics: "Number system, Algebra, Geometry, Data handling, Mensuration",
+        },
+        { type: "Diagram based", count: 1, topics: "Geometry or Data handling" },
+        {
+          type: "Ramanujan puzzles",
+          count: 2,
+          topics: "Number patterns, the number 1729, magic squares, sequences",
+        },
+      ],
+      total: { label: "Total", count: 25, topics: "100 marks" },
+      note: [
+        { b: "A fair paper for everyone: " },
+        "there are two papers of the same difficulty (Set A and Set B), and students sitting next to each other get different sets. Every student also sees the questions and options in their own jumbled order.",
+      ] satisfies Rich,
+    },
+    answering: {
+      tab: "How to answer",
+      blurb: "Click, tick, type or match",
+      intro:
+        "A short line above each question tells you how to answer it. Every answer is saved as soon as you give it, and you can change it until you submit the paper.",
+      columns: ["Question type", "How to answer on screen", "Counted correct when"],
+      rows: [
+        {
+          type: "One correct answer",
+          detail: "Also assertion–reason, statement type, PISA and diagram based",
+          how: "Click one option",
+          correct: "The chosen option is correct",
+        },
+        {
+          type: "Multiple correct answers",
+          how: "Tick every correct option",
+          correct: "Exactly the correct options are ticked – no more, no fewer",
+        },
+        { type: "Integer type", how: "Type a whole number in the box", correct: "The number is correct" },
+        {
+          type: "Matrix match",
+          how: "Choose a Column II item for each row from its dropdown",
+          correct: "Every row is matched correctly",
+        },
+      ] as { type: string; detail?: string; how: string; correct: string }[],
+      tip: [
+        { b: "Smart tip: " },
+        "a wrong answer costs 1 mark, and a question left blank costs nothing. Answer when you are reasonably sure, and use ",
+        { b: "“Mark for review”" },
+        " to come back to a question.",
+      ] satisfies Rich,
+    },
+    syllabus: {
+      tab: "Syllabus",
+      blurb: "Grade 6, 7 and 8 topics",
+      intro: [
+        "The ",
+        { b: "CBSE / NCERT Mathematics syllabus (Ganita Prakash)" },
+        " for your grade – topics taught up to November 2026 – plus logical reasoning and Ramanujan-inspired puzzles. Questions may also come from the previous grade’s syllabus. ",
+        { b: "The syllabus is the same as for Level 1." },
+      ] satisfies Rich,
+      grades: ["Grade 6", "Grade 7", "Grade 8"],
+      rows: [
+        {
+          area: "Number system",
+          topics: [
+            "Large numbers, place value, estimation, number patterns",
+            "Integers and operations, large numbers, number patterns",
+            "Rational numbers, number play, divisibility tests",
+          ],
+        },
+        {
+          area: "Factors and multiples",
+          topics: [
+            "Primes, factors, multiples, HCF, LCM, divisibility rules",
+            "HCF and LCM problems, prime factorisation",
+            "Squares and square roots, cubes and cube roots",
+          ],
+        },
+        {
+          area: "Fractions, decimals, ratio",
+          topics: [
+            "Fractions, decimals, introduction to ratio and proportion",
+            "Fractions, decimals, ratio and proportion, percentages",
+            "Percentages, profit and loss, discount, simple and compound interest, direct and inverse proportion",
+          ],
+        },
+        {
+          area: "Algebra",
+          topics: [
+            "Patterns, introduction to variables",
+            "Algebraic expressions, simple linear equations",
+            "Linear equations in one variable, identities, factorisation, exponents and powers",
+          ],
+        },
+        {
+          area: "Geometry",
+          topics: [
+            "Lines, angles, basic shapes, symmetry, constructions",
+            "Lines and angles, triangles and their properties, congruence, symmetry",
+            "Quadrilaterals, polygons, angle properties, visualising solid shapes",
+          ],
+        },
+        {
+          area: "Mensuration",
+          topics: [
+            "Perimeter and area of rectangles and squares",
+            "Perimeter and area of triangles, parallelograms and circles",
+            "Area of polygons; surface area and volume of cubes, cuboids and cylinders",
+          ],
+        },
+        {
+          area: "Data handling",
+          topics: [
+            "Collecting and reading data, pictographs, bar graphs",
+            "Mean, median, mode, bar graphs, introduction to chance",
+            "Histograms, pie charts, simple probability, reading graphs",
+          ],
+        },
+        {
+          area: "Reasoning and Ramanujan puzzles",
+          topics: [
+            "Series, analogies, coding, puzzles; the taxicab number 1729, magic squares, number patterns and sequences, partitions of small numbers",
+            "Same, with logical deduction",
+            "Same, with logical deduction",
+          ],
+        },
+      ],
+    },
+    dates: {
+      tab: "Key dates",
+      blurb: "Mock paper to Grand Finale",
+      items: [
+        { when: "Before the exam", what: "Mock paper shared for your reference (on this page, under “What to prepare”)" },
+        {
+          when: "Monday, 14 December 2026",
+          what: "Level 2 online test in your school computer lab, 10:30 am – 12:00 noon (report and log in by 10:15 am)",
+          highlight: true,
+        },
+        { when: "After Level 2", what: "Results and the Grand Finale qualifiers shared through schools" },
+        { when: "Tuesday, 22 December 2026", what: "Grand Finale quiz at DPS Nacharam – National Mathematics Day" },
+      ] as { when: string; what: string; highlight?: boolean }[],
+      closing: "All the best!",
+    },
   },
 };
 
@@ -200,8 +521,8 @@ export const calendar = {
       to: 14,
       tag: "Level 2",
       date: "14 DEC",
-      note: "Written test · Monday",
-      detail: "A 90-minute pen-and-paper test. The venue is announced with the Level 1 results.",
+      note: "Online examination · Monday",
+      detail: "A 90-minute online examination in your school's computer lab. 25 questions, 100 marks.",
     },
     {
       id: "finale",
@@ -211,7 +532,7 @@ export const calendar = {
       date: "22 DEC",
       note: "Live quiz · Tuesday",
       detail:
-        "The Ramanujan Quiz Contest at DPS Nacharam, with the prize ceremony on National Mathematics Day.",
+        "The Ramanujan Math Quest at DPS Nacharam, with the prize ceremony on National Mathematics Day.",
       featured: true,
     },
   ],
@@ -279,13 +600,13 @@ export const journey = {
       numeral: "02",
       stage: "Top 100 of each grade",
       level: "Level 2",
-      title: "Written test",
+      title: "Online Examination",
       day: "2026-12-14",
       date: "Monday, 14 December",
-      place: "Venue announced with results",
+      place: "In your school's computer lab",
       points: [
-        "90-minute pen-and-paper test",
-        "MCQs, integer answers and problems with full working",
+        "90-minute online examination · 25 questions",
+        "100 marks · +4 for a correct answer, −1 for a wrong one",
         "Top 6 students of each grade reach the finale",
       ],
     },
@@ -294,7 +615,7 @@ export const journey = {
       numeral: "03",
       stage: "Top 6 of each grade · 18 finalists",
       level: "Grand Finale",
-      title: "Ramanujan Quiz Contest",
+      title: "Ramanujan Math Quest",
       day: "2026-12-22",
       date: "Tuesday, 22 December",
       place: "DPS Nacharam",
@@ -306,6 +627,138 @@ export const journey = {
       ],
     },
   ],
+};
+
+/**
+ * The Grand Finale (Level 3): Ramanujan Math Quest. This section carries on from the welcome
+ * poster in `preloader` above. When the reporting time and the quiz format are known, give
+ * that fact its `value` and `note` and remove `pending` from it.
+ */
+export const quest = {
+  eyebrow: "About the Math Quest",
+  title: "The culminating stage of RGO 2026",
+  lead: [
+    { b: "Ramanujan Math Quest 2026 – The Grand Quiz Challenge" },
+    " is ",
+    { b: "Level 03" },
+    ", the grand finale of the ",
+    { b: "Ramanujan Ganit Olympiad (RGO) 2026" },
+    ", conducted under ",
+    { b: "Ganit Utsav 2026 – A Tribute to Ramanujan" },
+    " for the DPS & Pallavi Group of Schools. Students who progress through Level 01 and Level 02 of RGO meet here for the ultimate test of mathematical thinking.",
+  ] satisfies Rich,
+  /** From the widest name to the narrowest: each one is held inside the one before. */
+  names: [
+    {
+      label: "The Festival",
+      title: "Ganit Utsav 2026",
+      text: "A celebration of mathematics across the DPS & Pallavi Group of Schools, in tribute to Srinivasa Ramanujan.",
+    },
+    {
+      label: "The Olympiad",
+      title: "Ramanujan Ganit Olympiad",
+      text: "The flagship competition of Ganit Utsav for Grades 6, 7 and 8, held in three levels.",
+    },
+    {
+      label: "The Finale",
+      title: "Ramanujan Math Quest",
+      text: "Level 03 of RGO 2026 – the Grand Quiz Challenge, held on National Mathematics Day.",
+    },
+  ],
+  pathway: {
+    eyebrow: "The RGO 2026 pathway",
+    title: "The journey to the Grand Finale",
+    levelLabel: "Level",
+    steps: [
+      { numeral: "01", title: "Online Examination", text: "The first step of RGO 2026" },
+      { numeral: "02", title: "Online Examination", text: "For students who qualify at Level 01" },
+      {
+        numeral: "03",
+        badge: "Grand Finale",
+        title: "Ramanujan Math Quest",
+        text: "The Grand Quiz Challenge",
+      },
+    ] as { numeral: string; title: string; text: string; badge?: string }[],
+    note: "Students reach the Grand Quiz stage through the RGO qualification journey.",
+  },
+  inside: {
+    eyebrow: "The Grand Quiz experience",
+    title: "Inside the Math Quest",
+    lead: "The Grand Quiz Challenge celebrates the qualities that make a true mathematician.",
+    qualities: [
+      {
+        icon: "reasoning",
+        title: "Mathematical Reasoning",
+        text: "Explaining why, not just what – every step backed by sound logic.",
+      },
+      {
+        icon: "logic",
+        title: "Logical Thinking",
+        text: "Connecting ideas, spotting patterns and drawing clear conclusions.",
+      },
+      {
+        icon: "agility",
+        title: "Mental Agility",
+        text: "Thinking on your feet and adapting quickly to new challenges.",
+      },
+      {
+        icon: "solving",
+        title: "Problem-Solving Skills",
+        text: "Breaking big problems into smaller steps and finding the way through.",
+      },
+      {
+        icon: "speed",
+        title: "Speed and Accuracy",
+        text: "Working fast without losing precision – the mark of a champion.",
+      },
+      {
+        icon: "creativity",
+        title: "Mathematical Creativity",
+        text: "Seeing numbers in new ways – just as Ramanujan did.",
+      },
+    ] as {
+      icon: "reasoning" | "logic" | "agility" | "solving" | "speed" | "creativity";
+      title: string;
+      text: string;
+    }[],
+  },
+  finale: {
+    eyebrow: "Level 03 · RGO 2026",
+    title: "The Grand Finale",
+    sub: "Ramanujan Math Quest 2026",
+    strap: "The Ultimate Mathematical Showdown",
+    facts: [
+      { icon: "calendar", label: "Date", value: "Tuesday, 22 December 2026", note: "National Mathematics Day" },
+      { icon: "pin", label: "Venue", value: "DPS Nacharam", note: "Hyderabad" },
+      {
+        icon: "clock",
+        label: "Reporting time",
+        value: "To be announced",
+        note: "Details will be shared with schools",
+        pending: true,
+      },
+      {
+        icon: "list",
+        label: "Quiz format",
+        value: "To be announced",
+        note: "Rounds and rules will be shared soon",
+        pending: true,
+      },
+    ] as {
+      icon: "calendar" | "pin" | "clock" | "list";
+      label: string;
+      value: string;
+      note: string;
+      pending?: boolean;
+    }[],
+    host: {
+      label: "Finale host",
+      name: "Delhi Public School, Nacharam",
+      logo: { file: "logos/dps.png", alt: "Delhi Public School crest" },
+    },
+    tagline: "Think Fast. Think Deep. Think Mathematical.",
+    watermark: "03",
+  },
 };
 
 export const prizes = {

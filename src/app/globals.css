@@ -3,6 +3,17 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 /* Screens with room to spare vertically; the hero shows its secondary lines only on these. */
 @custom-variant tall (@media (min-height: 700px));
+/* Preloader layouts, chosen by the shape of the screen (the default is one narrow column):
+   `wide`  laptops and desktops: one column, everything larger, cards three across;
+   `land`  short landscape screens (a phone held sideways, a squat window): two columns;
+   `slim`  tall, narrow phones: room for one extra line of text. */
+@custom-variant wide (@media (min-width: 900px) and (min-height: 640px) and (min-aspect-ratio: 5/4));
+@custom-variant land {
+  @media (min-aspect-ratio: 5/4) and (max-width: 899.98px), (min-aspect-ratio: 5/4) and (max-height: 639.98px) {
+    @slot;
+  }
+}
+@custom-variant slim (@media (max-aspect-ratio: 1/2));
 
 /* ---------- Theme tokens: forest green, antique gold, ivory ---------- */
 :root {
@@ -181,4 +192,155 @@ body {
   mask:
     radial-gradient(circle 13px at 0 var(--stub), #0000 97%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle 13px at 100% var(--stub), #0000 97%, #000) right / 51% 100% no-repeat;
+}
+
+/* ---------- Preloader (welcome poster) ---------- */
+/* The poster is drawn in units of --u so that all of it shows on any screen, with no
+   scrolling. One unit is 1px when the screen matches the size the poster was drawn for
+   (--w by --h, one pair for each layout); on any other screen it shrinks or grows to fit.
+   Spacing and text sizes are redefined in units here, so the usual utilities (p-4, text-xl,
+   size-10) scale along with it. If a layout gains or loses a line, adjust its --h. */
+.preloader {
+  --w: 380;
+  --h: 740;
+  --u: min(100vw / var(--w), 100vh / var(--h), 1.55px);
+  --spacing: calc(var(--u) * 4);
+  --text-xs: calc(var(--u) * 12);
+  --text-sm: calc(var(--u) * 14);
+  --text-base: calc(var(--u) * 16);
+  --text-lg: calc(var(--u) * 18);
+  --text-xl: calc(var(--u) * 20);
+  --text-2xl: calc(var(--u) * 24);
+  --text-3xl: calc(var(--u) * 30);
+  --text-4xl: calc(var(--u) * 36);
+  /* If JavaScript never starts, the poster still clears itself. */
+  animation: preloader-failsafe 0.6s ease 12s forwards;
+}
+
+@supports (height: 1svh) {
+  .preloader {
+    --u: min(100vw / var(--w), 100svh / var(--h), 1.55px);
+  }
+}
+
+/* slim */
+@media (max-aspect-ratio: 1/2) {
+  .preloader {
+    --h: 794;
+  }
+}
+
+/* wide */
+@media (min-width: 900px) and (min-height: 640px) and (min-aspect-ratio: 5/4) {
+  .preloader {
+    --w: 1180;
+    --h: 880;
+  }
+}
+
+/* land */
+@media (min-aspect-ratio: 5/4) and (max-width: 899.98px), (min-aspect-ratio: 5/4) and (max-height: 639.98px) {
+  .preloader {
+    --w: 800;
+    --h: 404;
+  }
+}
+
+/* Lifts like a curtain once the page is ready. */
+.preloader[data-state="leaving"] {
+  transform: translateY(-100%);
+  transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+
+/* Someone who came to check a result goes straight to the page. */
+[data-preloader="skip"] .preloader {
+  display: none;
+}
+
+.preloader-rise {
+  animation: preloader-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+}
+
+.preloader-pop {
+  animation: preloader-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+}
+
+.preloader-draw {
+  transform-origin: center;
+  animation: preloader-draw 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+}
+
+/* Gold arc that circles the RGO seal while the page loads */
+.preloader-ring {
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0 45%, rgb(233 207 138 / 0.25) 62%, #f3e3b3 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3), #000 calc(100% - var(--u) * 2.4));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3), #000 calc(100% - var(--u) * 2.4));
+  animation: preloader-spin 1.3s linear infinite;
+}
+
+/* Small spinner beside the word "Loading" */
+.preloader-spinner {
+  border-radius: 9999px;
+  border: calc(var(--u) * 2) solid rgb(251 248 241 / 0.2);
+  border-top-color: #e9cf8a;
+  animation: preloader-spin 0.75s linear infinite;
+}
+
+/* Progress line; --p (0 to 1) is set by Preloader.tsx as the page loads */
+.preloader-bar {
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  transition: transform 180ms linear;
+}
+
+@keyframes preloader-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * 16));
+  }
+}
+
+@keyframes preloader-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+@keyframes preloader-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes preloader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-rise,
+  .preloader-pop,
+  .preloader-draw {
+    animation: none;
+  }
+
+  .preloader[data-state="leaving"] {
+    transform: none;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
 }

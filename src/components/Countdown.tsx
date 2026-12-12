@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { countdown, register, registrationClosesAt } from "@/content/site";
 import { useNow } from "@/hooks/useNow";
 import { splitDuration } from "@/lib/dates";
 
@@ -10,14 +9,22 @@ const UNIT_LABELS = { days: "Days", hours: "Hours", minutes: "Min", seconds: "Se
 
 const UNIT_SHORT = { days: "d", hours: "h", minutes: "m", seconds: "s" } as const;
 
-/**
- * Live countdown until registration closes.
- * `compact` is the one-line version used where space is tight (the hero on phones and tablets).
- */
-export function Countdown({ compact = false }: { compact?: boolean }) {
-  const now = useNow(registrationClosesAt);
+type CountdownProps = {
+  /** When the countdown ends (ms since epoch). */
+  target: number;
+  /** Shown above the digits, e.g. "Level 2 starts in". */
+  label: string;
+  /** Shown in place of the digits once `target` has passed. */
+  ended: string;
+  /** The one-line version used where space is tight (the hero on phones and tablets). */
+  compact?: boolean;
+};
 
-  if (now !== null && now >= registrationClosesAt) {
+/** Live countdown to `target`, ticking every second. */
+export function Countdown({ target, label: title, ended, compact = false }: CountdownProps) {
+  const now = useNow(target);
+
+  if (now !== null && now >= target) {
     return (
       <p
         className={
@@ -27,28 +34,29 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
         }
         role="status"
       >
-        {register.portal.closed}
+        {ended}
       </p>
     );
   }
 
-  const parts = now === null ? null : splitDuration(registrationClosesAt - now);
+  const parts = now === null ? null : splitDuration(target - now);
   const label = parts
-    ? `${countdown.label} ${parts.days} days, ${parts.hours} hours, ${parts.minutes} minutes and ${parts.seconds} seconds`
-    : countdown.label;
+    ? `${title} ${parts.days} days, ${parts.hours} hours, ${parts.minutes} minutes and ${parts.seconds} seconds`
+    : title;
 
   if (compact) {
     return (
       <div
         role="timer"
         aria-label={label}
+        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5"
       >
         <p className="text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-accent sm:text-[0.6875rem]">
-          {countdown.label}
+          {title}
         </p>
         <p
           aria-hidden
-          className="mt-0.5 flex justify-center gap-1.5 font-serif text-[1.0625rem] font-medium leading-6 tabular-nums whitespace-nowrap text-brand sm:gap-2.5 sm:text-2xl sm:leading-8"
+          className="flex justify-center gap-1.5 font-serif text-[1.0625rem] font-medium leading-6 tabular-nums whitespace-nowrap text-brand sm:gap-2.5 sm:text-2xl sm:leading-8"
         >
           {UNITS.map((unit) => (
             <span key={unit} className={unit === "seconds" ? "max-[359px]:hidden" : undefined}>
@@ -70,7 +78,7 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold-500 opacity-70" />
           <span className="relative inline-flex size-2 rounded-full bg-gold-500" />
         </span>
-        {countdown.label}
+        {title}
       </p>
       <div aria-hidden className="grid grid-cols-4 divide-x divide-line">
         {UNITS.map((unit) => {

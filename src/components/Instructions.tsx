@@ -1,16 +1,41 @@
-import { CalendarDays, ClipboardList, Laptop, Trophy, type LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import { instructions, type Rich } from "@/content/site";
-import { cn } from "@/lib/utils";
+import {
+  Backpack,
+  FileText,
+  IdCard,
+  KeyRound,
+  MapPin,
+  Monitor,
+  MonitorCheck,
+  NotebookPen,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { instructions } from "@/content/site";
+import { InstructionTabs } from "./InstructionTabs";
 import { Reveal } from "./ui/Reveal";
 import { RichText } from "./ui/RichText";
 import { Container, SectionHeading } from "./ui/Section";
 
-const { before, during, next, facts } = instructions;
+const { pass, facts, details, bring, examDay } = instructions;
+
+const DETAIL_ICONS: Record<(typeof details.rows)[number]["icon"], LucideIcon> = {
+  users: Users,
+  monitor: Monitor,
+  file: FileText,
+  key: KeyRound,
+  trophy: Trophy,
+};
+
+/** One icon for each "What to bring" item, in order: diary, ID card, rough sheets. */
+const BRING_ICONS: LucideIcon[] = [NotebookPen, IdCard, FileText];
+
+const LABEL = "text-xs font-bold uppercase tracking-[0.14em]";
 
 /**
- * Test-day instructions for Level 1, right below the hero.
- * One column on phones; from tablets up, "Before" and "What next?" sit to the left of "During".
+ * Level 2 information for students, right below the hero. Three blocks, top to bottom:
+ * an exam pass (when, where, the paper in numbers), the exam-day steps with what to bring,
+ * and the reference material (side tabs on desktop, tap-to-open list on phones and tablets).
  */
 export function Instructions() {
   return (
@@ -36,60 +61,15 @@ export function Instructions() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
-          {/* Before the test */}
-          <Reveal className="md:col-start-1">
-            <Card icon={ClipboardList} numeral="01" title={before.title}>
-              <Steps items={before.items} />
-            </Card>
+        <div className="mt-10 space-y-5 sm:space-y-6 lg:mt-14 lg:space-y-8">
+          <Reveal>
+            <ExamPass />
           </Reveal>
-
-          {/* During the test: the paper at a glance, then the rules */}
-          <Reveal delay={0.1} className="md:col-start-2 md:row-span-2 md:row-start-1">
-            <Card icon={Laptop} numeral="02" title={during.title}>
-              <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4">
-                {facts.map((fact) => (
-                  <div key={fact.label} className="flex flex-col-reverse justify-end rounded-2xl bg-bg-alt px-2 py-3 text-center">
-                    <dt className="mt-1 text-[0.6875rem] font-bold uppercase leading-tight tracking-[0.12em] text-muted">
-                      {fact.label}
-                    </dt>
-                    <dd className="font-serif text-3xl font-medium leading-none text-brand">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Steps items={during.items} className="mt-5 sm:mt-6" />
-            </Card>
+          <Reveal>
+            <ExamDay />
           </Reveal>
-
-          {/* What next? */}
-          <Reveal delay={0.2} className="md:col-start-1">
-            <div className="relative h-full overflow-hidden rounded-3xl bg-brand p-5 text-on-brand shadow-card sm:p-8">
-              <div className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-3 sm:gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 sm:size-12 dark:bg-forest-950 dark:text-gold-300">
-                    <Trophy aria-hidden className="size-5 sm:size-6" />
-                  </span>
-                  <h3 className="font-serif text-xl font-medium leading-tight sm:text-2xl">{next.title}</h3>
-                </span>
-                <span aria-hidden className="font-serif text-2xl italic text-on-brand/40 sm:text-3xl">
-                  03
-                </span>
-              </div>
-              <p className="mt-5 text-[0.9375rem] leading-relaxed text-on-brand/85 sm:text-base [&_strong]:text-on-brand">
-                <RichText parts={next.text} />
-              </p>
-              <ul className="mt-5 flex flex-wrap gap-2.5">
-                {next.dates.map((item) => (
-                  <li
-                    key={item.label}
-                    className="inline-flex items-center gap-2 rounded-full bg-on-brand/10 px-4 py-2 text-sm font-bold ring-1 ring-on-brand/20"
-                  >
-                    <CalendarDays aria-hidden className="size-4 text-gold-300 dark:text-forest-800" />
-                    {item.label} · {item.date}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <Reveal>
+            <InstructionTabs />
           </Reveal>
         </div>
       </Container>
@@ -97,51 +77,143 @@ export function Instructions() {
   );
 }
 
-function Card({
-  icon: Icon,
-  numeral,
-  title,
-  children,
-}: {
-  icon: LucideIcon;
-  numeral: string;
-  title: string;
-  children: ReactNode;
-}) {
+/** A ticket-style card: the date and the three key times on top, the paper in numbers below. */
+function ExamPass() {
   return (
-    <div className="h-full rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-8">
-      <div className="mb-5 flex items-center justify-between gap-3 sm:mb-6">
-        <span className="flex items-center gap-3 sm:gap-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-bg-alt text-brand sm:size-12">
-            <Icon aria-hidden className="size-5 sm:size-6" />
+    <article
+      aria-label={pass.label}
+      className="relative overflow-hidden rounded-3xl border border-line bg-surface shadow-card"
+    >
+      {/* Top: when and where */}
+      <div className="grid gap-7 bg-brand p-5 text-on-brand sm:p-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-10 lg:p-10">
+        <div className="flex items-center gap-4 sm:gap-5 lg:border-r lg:border-on-brand/20 lg:pr-10">
+          <span className="font-serif text-7xl font-medium leading-[0.8] tracking-tight sm:text-8xl">{pass.day}</span>
+          <span className="min-w-0">
+            <span className={`${LABEL} block text-gold-300 dark:text-forest-800`}>{pass.label}</span>
+            <span className="mt-1 block font-serif text-2xl leading-tight sm:text-3xl">{pass.weekday}</span>
+            <span className="block text-sm text-on-brand/75 sm:text-base">{pass.month}</span>
           </span>
-          <h3 className="font-serif text-xl font-medium leading-tight text-ink sm:text-2xl">{title}</h3>
-        </span>
-        <span aria-hidden className="font-serif text-2xl italic text-line sm:text-3xl">
-          {numeral}
-        </span>
+        </div>
+
+        <div className="min-w-0">
+          <ol
+            className="relative grid gap-5 before:absolute before:inset-y-2 before:left-[0.4375rem] before:w-px before:bg-on-brand/25 sm:grid-cols-3 sm:gap-6 sm:before:inset-x-0 sm:before:top-[0.4375rem] sm:before:bottom-auto sm:before:h-px sm:before:w-auto"
+          >
+            {pass.timeline.map((stop) => (
+              <li key={stop.time} className="relative pl-8 sm:pl-0 sm:pt-7">
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-1 size-3.5 rounded-full bg-gold-300 ring-4 ring-brand sm:top-0 dark:bg-forest-950"
+                />
+                <span className="block font-serif text-2xl leading-none whitespace-nowrap sm:text-[1.75rem]">{stop.time}</span>
+                <span className="mt-1.5 block text-sm leading-snug text-on-brand/80">{stop.what}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 flex items-center gap-2 text-sm font-semibold text-on-brand/90">
+            <MapPin aria-hidden className="size-4 shrink-0 text-gold-300 dark:text-forest-800" />
+            {pass.venue}
+          </p>
+        </div>
       </div>
-      {children}
-    </div>
+
+      {/* Ticket notches on the seam */}
+      <div aria-hidden className="relative">
+        <span className="absolute -left-3 -top-3 size-6 rounded-full border border-line bg-bg-alt" />
+        <span className="absolute -right-3 -top-3 size-6 rounded-full border border-line bg-bg-alt" />
+      </div>
+
+      {/* Bottom: the paper in numbers, then the other details */}
+      <div className="p-5 sm:p-8 lg:p-10">
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col rounded-2xl bg-bg-alt p-4 sm:p-5">
+              <dt className={`${LABEL} order-2 mt-2 text-ink`}>{fact.label}</dt>
+              <dd className="order-1 font-serif text-3xl font-medium leading-none whitespace-nowrap text-brand sm:text-4xl">
+                {fact.value}
+              </dd>
+              <dd className="order-3 mt-1 text-sm leading-snug text-muted">{fact.note}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 className={`${LABEL} mt-8 text-accent sm:mt-10`}>{details.title}</h3>
+        <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          {details.rows.map((row, index) => {
+            const Icon = DETAIL_ICONS[row.icon];
+            const last = index === details.rows.length - 1;
+            return (
+              <div key={row.label} className={last ? "flex gap-3.5 sm:col-span-2" : "flex gap-3.5"}>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-bg-alt text-brand">
+                  <Icon aria-hidden className="size-[1.125rem]" />
+                </span>
+                <div className="min-w-0 pt-0.5">
+                  <dt className="font-semibold text-ink">{row.label}</dt>
+                  <dd className="mt-0.5 text-[0.9375rem] leading-relaxed text-muted [&_strong]:text-ink">
+                    <RichText parts={row.value} />
+                  </dd>
+                </div>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    </article>
   );
 }
 
-function Steps({ items, className }: { items: Rich[]; className?: string }) {
+/**
+ * Exam-day steps in two columns from tablets up, with "What to bring" as a side panel on
+ * desktop and a strip underneath on smaller screens.
+ */
+function ExamDay() {
   return (
-    <ol className={cn("space-y-4", className)}>
-      {items.map((item, index) => (
-        <li key={index} className="flex gap-3 sm:gap-4">
-          <span
-            aria-hidden
-            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-bg-alt font-serif text-sm font-medium text-brand sm:size-8 sm:text-base"
-          >
-            {index + 1}
+    <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
+      <div className="p-5 sm:p-8 lg:p-10">
+        <h3 className="flex items-center gap-3 font-serif text-xl font-medium leading-tight text-ink sm:gap-4 sm:text-2xl">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-bg-alt text-brand sm:size-12">
+            <MonitorCheck aria-hidden className="size-5 sm:size-6" />
           </span>
-          <p className="pt-0.5 text-[0.9375rem] leading-relaxed text-muted sm:text-base [&_strong]:text-ink">
-            <RichText parts={item} />
-          </p>
-        </li>
-      ))}
-    </ol>
+          {examDay.title}
+        </h3>
+        <ol className="mt-6 gap-x-10 md:columns-2 sm:mt-8">
+          {examDay.items.map((item, index) => (
+            <li key={index} className="mb-5 flex break-inside-avoid gap-3.5 last:mb-0 md:last:mb-5">
+              <span
+                aria-hidden
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand font-serif text-base font-medium text-on-brand"
+              >
+                {index + 1}
+              </span>
+              <p className="pt-1 text-[0.9375rem] leading-relaxed text-muted sm:text-base [&_strong]:text-ink">
+                <RichText parts={item} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="border-t border-line bg-gold-100/60 p-5 sm:p-8 lg:border-l lg:border-t-0 lg:p-10 dark:bg-gold-500/10">
+        <h3 className="flex items-center gap-3 font-serif text-xl font-medium leading-tight text-ink sm:gap-4 sm:text-2xl">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 sm:size-12">
+            <Backpack aria-hidden className="size-5 sm:size-6" />
+          </span>
+          {bring.title}
+        </h3>
+        <ul className="mt-6 grid gap-3 sm:mt-8">
+          {bring.items.map((item, index) => {
+            const Icon = BRING_ICONS[index] ?? FileText;
+            return (
+              <li key={index} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
+                <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+                <p className="text-[0.9375rem] leading-relaxed text-muted [&_strong]:text-ink">
+                  <RichText parts={item} />
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }

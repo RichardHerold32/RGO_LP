@@ -36,7 +36,7 @@ export const level1: ResultRound = {
     title: "Congratulations!",
     text: "You have qualified for Level 2 of the Ramanujan Ganit Olympiad.",
     next: [
-      { label: "Level 2", value: "Written test · 90 minutes" },
+      { label: "Level 2", value: "Online examination · 90 minutes" },
       { label: "Date", value: "Monday, 14 December" },
       { label: "Venue", value: "Your teachers will share it and escort you there" },
     ],

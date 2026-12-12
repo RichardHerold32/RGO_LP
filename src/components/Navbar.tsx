@@ -12,7 +12,7 @@ import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 // Sections without a nav link are watched too, so no link stays lit while they are on screen.
-const SPY_IDS = ["top", "instructions", "dates", "gallery", ...nav.map((item) => item.id)] as const;
+const SPY_IDS = ["top", "instructions", "dates", ...nav.map((item) => item.id)] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -69,7 +69,7 @@ export function Navbar() {
                   href={`#${item.id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative rounded-full px-3 py-2.5 text-sm font-semibold transition-colors xl:px-3.5",
+                    "relative rounded-full px-2.5 py-2.5 text-sm font-semibold transition-colors xl:px-3.5",
                     isActive ? "text-brand" : "text-muted hover:text-ink",
                   )}
                 >
@@ -77,7 +77,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-dot"
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold-500 xl:inset-x-3.5"
+                      className="absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-gold-500 xl:inset-x-3.5"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}

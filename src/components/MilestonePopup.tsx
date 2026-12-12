@@ -4,14 +4,15 @@ import { ArrowRight, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { hero, milestone } from "@/content/site";
+import { onPreloaderDone } from "@/lib/preloader";
 import { cn, formatInr } from "@/lib/utils";
 import { RESULT_HASH } from "@/results";
 import { Emblem } from "./Logo";
 import { CountUp } from "./ui/CountUp";
 import { Dialog } from "./ui/Dialog";
 
-/** Wait for the hero's entrance to finish before the pop-up appears. */
-const OPEN_DELAY_MS = 1400;
+/** Wait for the welcome poster to lift clear before the pop-up appears. */
+const OPEN_DELAY_MS = 1100;
 
 async function celebrate() {
   const { default: confetti } = await import("canvas-confetti");
@@ -23,7 +24,8 @@ async function celebrate() {
 
 /**
  * A celebration pop-up for crossing 2,000 registrations.
- * It opens every time the page loads, in the light and the dark theme alike, with a burst
+ * It opens every time the page loads, once the welcome poster has lifted, in the light and
+ * the dark theme alike, with a burst
  * of confetti. The card keeps its ivory look in both themes.
  * Close it with the buttons, the Escape key or a tap outside the card. It stays away when the
  * page is opened to check a result.
@@ -33,13 +35,19 @@ export function MilestonePopup() {
   const dismissRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      // Someone who came to check a result (or already opened the check) is not interrupted.
-      if (window.location.hash === RESULT_HASH) return;
-      setOpen(true);
-      void celebrate();
-    }, OPEN_DELAY_MS);
-    return () => clearTimeout(timer);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stopWaiting = onPreloaderDone(() => {
+      timer = setTimeout(() => {
+        // Someone who came to check a result (or already opened the check) is not interrupted.
+        if (window.location.hash === RESULT_HASH) return;
+        setOpen(true);
+        void celebrate();
+      }, OPEN_DELAY_MS);
+    });
+    return () => {
+      stopWaiting();
+      clearTimeout(timer);
+    };
   }, []);
 
   function close() {

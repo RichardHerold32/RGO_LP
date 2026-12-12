@@ -73,7 +73,7 @@ export function Puzzles() {
   return (
     <section id="puzzles" className="bg-bg py-16 sm:py-20 lg:py-28">
       <Container>
-        <SectionHeading index="05" eyebrow={puzzles.eyebrow} title={puzzles.title} lead={puzzles.lead} />
+        <SectionHeading index="06" eyebrow={puzzles.eyebrow} title={puzzles.title} lead={puzzles.lead} />
 
         <Reveal>
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-forest-900 text-ivory-50 shadow-card ring-1 ring-gold-400/25 xl:grid xl:grid-cols-[19rem_minmax(0,1fr)]">
