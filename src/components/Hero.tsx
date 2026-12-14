@@ -3,6 +3,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -95,9 +96,10 @@ export function Hero() {
   // Once registration has closed, the hero offers the Level 2 test and the Level 1 result check.
   const result = registrationClosed ? activeRound : null;
   const documents = result?.documents ?? [];
-  const note = registrationClosed ? level2Exam.note : hero.ctaNote;
   // Once the Level 2 test starts, the countdown makes way for "live", then "over".
-  const level2Ended = useDeadlineReached(LEVEL2_ENDS) ? level2Exam.over : level2Exam.live;
+  const level2Over = useDeadlineReached(LEVEL2_ENDS);
+  const level2Ended = level2Over ? level2Exam.over : level2Exam.live;
+  const note = registrationClosed ? (level2Over ? level2Exam.results.note : level2Exam.note) : hero.ctaNote;
 
   // Slider state.
   const [slide, setSlide] = useState(0);
@@ -433,7 +435,14 @@ export function Hero() {
               variants={rise}
               className="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5 sm:gap-3 lg:justify-start"
             >
-              {registrationClosed ? (
+              {registrationClosed && level2Over ? (
+                // The test is over: the same place now tells students when the results come out.
+                <p className={cn(PRIMARY_BUTTON, "cursor-default pr-5 hover:translate-y-0 sm:pr-7 lg:pr-5 xl:pr-7", onPhoto && "ring-1 ring-ivory-50/30")}>
+                  <CalendarDays aria-hidden className="size-5 shrink-0 text-gold-300 max-[359px]:hidden dark:text-forest-950" />
+                  <span className="sm:hidden">{level2Exam.results.short}</span>
+                  <span className="hidden sm:inline">{level2Exam.results.label}</span>
+                </p>
+              ) : registrationClosed ? (
                 <a
                   href={level2Exam.url}
                   aria-label={level2Exam.buttonLabel}

@@ -91,8 +91,14 @@ export const level2Exam = {
   when: "Level 2 · 14 Dec · 10:30 am",
   countdownLabel: "Level 2 starts in",
   live: "Level 2 is live · ends 12:00 noon",
-  over: "Level 2 is over · results soon",
+  over: "Level 2 has ended. Results will be announced on 16 December.",
   note: "Report to your school computer lab by 10:15 am · log in with your Level 1 registration number",
+  /** After the test ends, the Start Level 2 button becomes this notice (not a link). */
+  results: {
+    label: "Level 2 results: 16 December 2026",
+    short: "Results: 16 Dec",
+    note: "Level 2 results will be announced on Wednesday, 16 December 2026.",
+  },
 };
 
 /** The pop-up that celebrates the registration milestone. Shown on every page load. */
