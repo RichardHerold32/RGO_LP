@@ -3,11 +3,13 @@ import type { ResultRound } from "../types";
 export const level1: ResultRound = {
   id: "level-1",
   level: "Level 1",
+  journeyStep: 0,
   qualifiesFor: "Level 2",
 
   button: { label: "Check Level 1 Result", short: "Level 1 Result" },
   heroNote: "Level 1 results are out · Level 2 on 14 December",
 
+  documentsLabel: "Level 1 results",
   documents: [
     {
       title: "Level 2 Qualifiers",

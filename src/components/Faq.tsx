@@ -3,8 +3,9 @@
 import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { faq } from "@/content/site";
+import { faq, prizeTerms } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { PrizeTermsLink } from "./PrizeTerms";
 import { Reveal } from "./ui/Reveal";
 import { Container, SectionHeading } from "./ui/Section";
 
@@ -13,6 +14,19 @@ const ITEMS = faq.items.map((item, index) => ({
   id: `faq-${index + 1}`,
   numeral: String(index + 1).padStart(2, "0"),
 }));
+
+/** The answer text; the name of the prize terms, where it appears, opens them. */
+function Answer({ text, linkClassName }: { text: string; linkClassName: string }) {
+  const [before, after] = text.split(prizeTerms.faqLink);
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <PrizeTermsLink className={linkClassName}>{prizeTerms.faqLink}</PrizeTermsLink>
+      {after}
+    </>
+  );
+}
 
 export function Faq() {
   const [query, setQuery] = useState("");
@@ -127,7 +141,9 @@ export function Faq() {
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden lg:hidden"
                       >
-                        <p className="pb-5 pl-11 pr-2 leading-relaxed text-muted">{item.a}</p>
+                        <p className="pb-5 pl-11 pr-2 leading-relaxed text-muted">
+                          <Answer text={item.a} linkClassName="text-brand decoration-gold-500" />
+                        </p>
                       </motion.div>
                     </li>
                   );
@@ -156,7 +172,9 @@ export function Faq() {
                       {current.q}
                     </p>
                     <span className="my-6 h-px w-16 bg-gold-400" />
-                    <p className="text-lg leading-relaxed text-ivory-50/85">{current.a}</p>
+                    <p className="text-lg leading-relaxed text-ivory-50/85">
+                      <Answer text={current.a} linkClassName="text-gold-300 hover:text-gold-200" />
+                    </p>
                   </motion.div>
                 ) : (
                   <motion.p

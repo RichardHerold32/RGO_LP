@@ -69,7 +69,7 @@ export function Navbar() {
                   href={`#${item.id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative rounded-full px-2.5 py-2.5 text-sm font-semibold transition-colors xl:px-3.5",
+                    "relative rounded-full px-2 py-2.5 text-[0.8125rem] font-semibold transition-colors xl:px-3.5 xl:text-sm",
                     isActive ? "text-brand" : "text-muted hover:text-ink",
                   )}
                 >
@@ -77,7 +77,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-dot"
-                      className="absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-gold-500 xl:inset-x-3.5"
+                      className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-gold-500 xl:inset-x-3.5"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}

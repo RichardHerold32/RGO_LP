@@ -1,5 +1,6 @@
 import { Award, ScrollText, ShieldCheck, Trophy } from "lucide-react";
-import { prizes } from "@/content/site";
+import { prizes, prizeTerms } from "@/content/site";
+import { PrizeTermsLink } from "./PrizeTerms";
 import { CountUp } from "./ui/CountUp";
 import { Reveal } from "./ui/Reveal";
 import { Container, SectionHeading } from "./ui/Section";
@@ -87,6 +88,12 @@ export function Prizes() {
             })}
           </ul>
         </div>
+
+        <p className="mt-10 text-center lg:mt-14">
+          <PrizeTermsLink className="min-h-11 px-2 text-sm text-gold-300 hover:text-gold-200 sm:text-base">
+            {prizeTerms.link}
+          </PrizeTermsLink>
+        </p>
       </Container>
     </section>
   );

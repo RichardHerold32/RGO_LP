@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Clock, MapPin, type LucideIcon } from "lucide-react";
+import { CalendarDays, MapPin, Star, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { preloader } from "@/content/site";
@@ -11,7 +11,7 @@ import { RichText } from "./ui/RichText";
 
 const FACT_ICONS: Record<(typeof preloader.facts)[number]["icon"], LucideIcon> = {
   calendar: CalendarDays,
-  clock: Clock,
+  star: Star,
   pin: MapPin,
 };
 
@@ -212,7 +212,7 @@ export function Preloader() {
             {preloader.caption}
           </p>
 
-          {/* Date, time and venue of the level that is on now */}
+          {/* Date, occasion and venue of the level that is on now */}
           <ul className="mt-4 grid w-full gap-1.5 wide:mt-6 wide:w-auto wide:grid-cols-[auto_auto_auto] wide:gap-4">
             {preloader.facts.map((fact, index) => {
               const Icon = FACT_ICONS[fact.icon];

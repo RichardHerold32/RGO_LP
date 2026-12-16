@@ -13,7 +13,7 @@ import { Container, SectionHeading } from "./ui/Section";
 
 const { steps } = journey;
 
-// Height of the Level 1 tier while it carries the result button (shared by tier and button).
+// Height of the tier that carries the result button.
 const TIER_WITH_RESULT = "h-[9.5rem] sm:h-[11rem]";
 
 const PHASE_LABEL: Record<Phase, string> = {
@@ -47,8 +47,9 @@ export function Journey() {
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
           {/* The funnel doubles as the level picker */}
-          <Reveal className="relative">
-            <div role="tablist" aria-label="Levels" className="flex flex-col gap-1.5">
+          <Reveal className="grid gap-1.5">
+            {/* `contents` puts the tiers on this grid, so the result button can share a row with one */}
+            <div role="tablist" aria-label="Levels" className="contents">
               {steps.map((item, index) => {
                 const selected = index === active;
                 return (
@@ -60,11 +61,11 @@ export function Journey() {
                     aria-selected={selected}
                     aria-controls="level-panel"
                     onClick={() => setPicked(index)}
-                    style={{ clipPath: TIER_SHAPE[index] }}
+                    style={{ clipPath: TIER_SHAPE[index], gridArea: `${index + 1} / 1` }}
                     className={cn(
                       "group flex min-h-[6.5rem] flex-col items-center justify-center px-[26%] py-4 text-center transition-colors duration-300 focus-visible:outline-none sm:min-h-32",
-                      // Level 1 makes room for the result button laid over its lower half.
-                      index === 0 && activeRound && `${TIER_WITH_RESULT} pb-14 sm:pb-16`,
+                      // This tier makes room for the result button laid over its lower half.
+                      index === activeRound?.journeyStep && `${TIER_WITH_RESULT} pb-14 sm:pb-16`,
                       selected
                         ? "bg-brand text-on-brand"
                         : "bg-surface text-ink hover:bg-gold-200 hover:text-forest-950",
@@ -92,29 +93,28 @@ export function Journey() {
               <span aria-hidden className="mx-auto mt-1 h-10 w-px bg-linear-to-b from-gold-500 to-transparent" />
             </div>
 
-            {/* The result check, laid over the Level 1 tier. It sits outside the tab list
-                (which may hold only tabs), and the tier's fixed height keeps it in place. */}
+            {/* The result check, laid over the tier of its level. It sits outside the tab list
+                (which may hold only tabs). */}
             {activeRound && (
               <div
-                className={cn(
-                  "pointer-events-none absolute inset-x-0 top-0 flex items-end justify-center pb-4 sm:pb-5",
-                  TIER_WITH_RESULT,
-                )}
+                style={{ gridArea: `${activeRound.journeyStep + 1} / 1` }}
+                className="pointer-events-none z-10 flex items-end justify-center pb-4 sm:pb-5"
               >
                 <a
                   {...resultLinkProps}
                   className={cn(
                     "group pointer-events-auto inline-flex min-h-10 items-center gap-2 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-bold whitespace-nowrap shadow-[0_10px_24px_-12px_rgb(6_53_40/0.7)] transition-transform hover:-translate-y-0.5 sm:min-h-11 sm:pl-5",
-                    active === 0
+                    active === activeRound.journeyStep
                       ? "bg-gold-400 text-forest-950 dark:bg-forest-950 dark:text-gold-300"
                       : "bg-brand text-on-brand",
                   )}
                 >
-                  {activeRound.button.label}
+                  <span className="sm:hidden">{activeRound.button.short}</span>
+                  <span className="hidden sm:inline">{activeRound.button.label}</span>
                   <span
                     className={cn(
                       "flex size-7 shrink-0 items-center justify-center rounded-full transition-transform group-hover:translate-x-0.5 sm:size-8",
-                      active === 0
+                      active === activeRound.journeyStep
                         ? "bg-forest-900 text-gold-300 dark:bg-gold-400 dark:text-forest-950"
                         : "bg-gold-400 text-forest-950 dark:bg-forest-950 dark:text-gold-300",
                     )}

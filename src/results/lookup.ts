@@ -22,6 +22,7 @@ const COLUMN_KEYS: Record<keyof Student, string[]> = {
   name: ["name", "studentname"],
   grade: ["grade", "class", "classgrade"],
   branch: ["branch", "school", "schoolbranch"],
+  score: ["score", "marks"],
   status: ["status", "result"],
 };
 
@@ -52,6 +53,7 @@ export function parseTable(markdown: string): Map<string, Student> {
       name: tidyName(row[column.name] ?? ""),
       grade: row[column.grade] ?? "",
       branch: row[column.branch] ?? "",
+      score: row[column.score] ?? "",
       status: row[column.status] ?? "",
     });
   }
@@ -80,7 +82,8 @@ const defaultIsQualified = (status: string) => /^qualified/i.test(status.trim())
 
 export type Outcome =
   | { kind: "qualified"; student: Student }
-  | { kind: "not-qualified"; regNo: string; student?: Student };
+  | { kind: "not-qualified"; regNo: string; student?: Student }
+  | { kind: "not-found"; regNo: string };
 
 // Each round's table is read once, the first time someone checks a number.
 const cache = new Map<string, Promise<Map<string, Student>>>();
@@ -93,6 +96,7 @@ export async function checkResult(round: ResultRound, regNo: string): Promise<Ou
     table.catch(() => cache.delete(round.id));
   }
   const student = (await table).get(regNo);
+  if (!student && round.notFound) return { kind: "not-found", regNo };
   const isQualified = round.isQualified ?? defaultIsQualified;
   if (student && isQualified(student.status)) return { kind: "qualified", student };
   return { kind: "not-qualified", regNo, student };

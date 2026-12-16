@@ -8,7 +8,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { cn } from "@/lib/utils";
 import { RESULT_HASH, activeRound } from "./index";
 import { checkResult, normaliseRegNo, type Outcome } from "./lookup";
-import type { ResultRound } from "./types";
+import type { ResultRound, Student } from "./types";
 
 // The pop-up is open while the address ends with #result.
 function subscribeHash(onChange: () => void) {
@@ -84,7 +84,8 @@ function ResultPanel({ round, fieldRef }: { round: ResultRound; fieldRef: RefObj
   const resultRef = useRef<HTMLDivElement>(null);
   const ids = { hint: useId(), error: useId() };
 
-  const showingResult = status.kind === "qualified" || status.kind === "not-qualified";
+  const showingResult =
+    status.kind === "qualified" || status.kind === "not-qualified" || status.kind === "not-found";
 
   // When a result appears, move focus to it so screen readers announce it.
   useEffect(() => {
@@ -221,7 +222,7 @@ function ResultPanel({ round, fieldRef }: { round: ResultRound; fieldRef: RefObj
           {status.kind === "qualified" ? (
             <QualifiedResult round={round} outcome={status} />
           ) : (
-            <NotQualifiedResult round={round} regNo={status.regNo} />
+            <OtherResult round={round} outcome={status} />
           )}
 
           <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row">
@@ -261,18 +262,7 @@ function QualifiedResult({ round, outcome }: { round: ResultRound; outcome: Extr
       </p>
       <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted sm:text-base">{round.qualified.text}</p>
 
-      <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
-        {[
-          { label: "Reg. no.", value: student.regNo },
-          { label: "Grade", value: student.grade },
-          { label: "Branch", value: student.branch },
-        ].map((item) => (
-          <div key={item.label} className="flex flex-col-reverse justify-end rounded-2xl bg-bg-alt px-2 py-3">
-            <dt className="mt-1 text-[0.625rem] font-bold uppercase tracking-[0.16em] text-muted">{item.label}</dt>
-            <dd className="text-sm font-extrabold leading-tight text-ink sm:text-base">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <StudentDetails round={round} student={student} />
 
       <div className="mt-5 rounded-2xl border border-line p-4">
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent">
@@ -293,21 +283,65 @@ function QualifiedResult({ round, outcome }: { round: ResultRound; outcome: Extr
   );
 }
 
-function NotQualifiedResult({ round, regNo }: { round: ResultRound; regNo: string }) {
+/** Hall ticket number, grade, school branch and (where the round has one) the score. */
+function StudentDetails({ round, student }: { round: ResultRound; student: Student }) {
+  const items = [
+    { label: "Hall ticket no.", value: student.regNo },
+    { label: "Grade", value: student.grade },
+    { label: "School branch", value: student.branch },
+    ...(round.showScore ? [{ label: "Score", value: student.score || "Not available" }] : []),
+  ];
+  return (
+    <dl className={cn("mt-5 grid gap-2 text-center", round.showScore ? "grid-cols-2" : "grid-cols-3")}>
+      {items.map((item) => (
+        <div key={item.label} className="flex flex-col-reverse justify-end rounded-2xl bg-bg-alt px-2 py-3">
+          <dt className="mt-1 text-[0.625rem] font-bold uppercase tracking-[0.16em] text-muted">{item.label}</dt>
+          <dd className="text-sm font-extrabold leading-tight text-ink sm:text-base">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Not qualified (with the student's details when the table has them), or not on the list. */
+function OtherResult({
+  round,
+  outcome,
+}: {
+  round: ResultRound;
+  outcome: Extract<Outcome, { kind: "not-qualified" | "not-found" }>;
+}) {
+  const student = outcome.kind === "not-qualified" ? outcome.student : undefined;
+  const words = outcome.kind === "not-found" && round.notFound ? round.notFound : round.notQualified;
+  const signoff = outcome.kind === "not-qualified" ? round.notQualified.signoff : undefined;
   return (
     <>
-      <span className="flex size-12 items-center justify-center rounded-full bg-bg-alt text-brand">
-        <SearchX aria-hidden className="size-6" />
-      </span>
-      <p className="mt-4 font-serif text-2xl font-medium leading-tight text-ink">{round.notQualified.title}</p>
-      <p className="mt-3 inline-block rounded-xl bg-bg-alt px-3 py-1.5 font-serif text-xl font-medium tracking-[0.06em] text-brand">
-        {regNo}
-      </p>
-      <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted sm:text-base">{round.notQualified.text}</p>
-      <p className="mt-3 text-sm leading-relaxed text-muted">{round.notQualified.note}</p>
-      {round.notQualified.signoff && (
+      {student ? (
+        <>
+          <p className="inline-flex items-center rounded-full bg-bg-alt px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-muted">
+            {words.title}
+          </p>
+          <p className="mt-4 font-serif text-[clamp(1.75rem,7vw,2.25rem)] font-semibold leading-tight text-brand">
+            {student.name}
+          </p>
+          <StudentDetails round={round} student={student} />
+        </>
+      ) : (
+        <>
+          <span className="flex size-12 items-center justify-center rounded-full bg-bg-alt text-brand">
+            <SearchX aria-hidden className="size-6" />
+          </span>
+          <p className="mt-4 font-serif text-2xl font-medium leading-tight text-ink">{words.title}</p>
+          <p className="mt-3 inline-block rounded-xl bg-bg-alt px-3 py-1.5 font-serif text-xl font-medium tracking-[0.06em] text-brand">
+            {outcome.regNo}
+          </p>
+        </>
+      )}
+      <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted sm:text-base">{words.text}</p>
+      {words.note && <p className="mt-3 text-sm leading-relaxed text-muted">{words.note}</p>}
+      {signoff && (
         <p className="mt-5 border-t border-line pt-4 font-serif text-xl font-medium italic text-brand sm:text-2xl">
-          {round.notQualified.signoff}
+          {signoff}
         </p>
       )}
     </>

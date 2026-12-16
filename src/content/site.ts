@@ -65,9 +65,9 @@ export const hero = {
     {
       photo: "RGO2026_Level1_Best_01.jpg",
       alt: "Students taking the Level 1 online test in a computer lab, with the RGO 2026 title slide on the projector screen",
-      eyebrow: "Results are out",
-      title: "On to Level 2",
-      lead: "The top 100 of each grade sit the Level 2 online examination on Monday, 14 December.",
+      eyebrow: "Level 2 results are out",
+      title: "See your result",
+      lead: "Enter your hall ticket number to see your Level 2 score. The finale is on Tuesday, 22 December.",
     },
   ] as {
     photo: string;
@@ -79,26 +79,26 @@ export const hero = {
   }[],
 };
 
-/** The Level 2 online test: the hero's Start Level 2 button and countdown. Times are IST. */
+/** The Level 2 online test: the hero's Start Level 2 button, shown until the test ends. Times are IST. */
 export const level2Exam = {
-  startsAt: "2026-12-14T10:30:00+05:30",
   endsAt: "2026-12-14T12:00:00+05:30",
   url: "https://rrganitutsav.in",
   button: "Start Level 2",
   buttonLabel: "Start the Ramanujan Ganit Olympiad Level 2 online test",
-  /** The hero's third button: it scrolls to the Level 2 instructions section. */
-  instructions: { label: "Level 2 Instructions", short: "Instructions", href: "#instructions" },
-  when: "Level 2 · 14 Dec · 10:30 am",
-  countdownLabel: "Level 2 starts in",
-  live: "Level 2 is live · ends 12:00 noon",
-  over: "Level 2 has ended. Results will be announced on 16 December.",
   note: "Report to your school computer lab by 10:15 am · log in with your Level 1 registration number",
-  /** After the test ends, the Start Level 2 button becomes this notice (not a link). */
-  results: {
-    label: "Level 2 results: 16 December 2026",
-    short: "Results: 16 Dec",
-    note: "Level 2 results will be announced on Wednesday, 16 December 2026.",
-  },
+};
+
+/**
+ * The Level 3 (Grand Finale) countdown in the hero. The start time is not announced yet, so it
+ * counts to the beginning of the day; put the real time in `startsAt` when it is. Times are IST.
+ */
+export const finaleCountdown = {
+  startsAt: "2026-12-22T00:00:00+05:30",
+  endsAt: "2026-12-23T00:00:00+05:30",
+  when: "Level 3 · 22 Dec 2026",
+  label: "Grand Finale starts in",
+  live: "The Grand Finale is today. All the best!",
+  over: "The Grand Finale has ended. Thank you for taking part!",
 };
 
 /** The pop-up that celebrates the registration milestone. Shown on every page load. */
@@ -151,17 +151,17 @@ export const preloader = {
   },
   festival: "Ganit Utsav 2026",
   olympiad: "Ramanujan Ganit Olympiad (RGO) 2026",
-  level: "Level 02 · Ongoing",
+  level: "Level 03 · Finale",
   title: ["Ramanujan", "Math Quest"],
   year: "2026",
   strap: "The Grand Quiz Challenge",
   tagline: "Think Fast. Think Deep. Think Mathematical.",
   caption: "Where Mathematical Minds Meet the Ultimate Challenge!",
   facts: [
-    { icon: "calendar", label: "Date", value: "Monday, 14 December 2026" },
-    { icon: "clock", label: "Time", value: "10:30 am – 12:00 noon" },
-    { icon: "pin", label: "Venue", value: "Your school computer lab" },
-  ] satisfies { icon: "calendar" | "clock" | "pin"; label: string; value: string }[],
+    { icon: "calendar", label: "Date", value: "Tuesday, 22 December 2026" },
+    { icon: "star", label: "Occasion", value: "National Mathematics Day" },
+    { icon: "pin", label: "Venue", value: "DPS Nacharam" },
+  ] satisfies { icon: "calendar" | "star" | "pin"; label: string; value: string }[],
   identity: { lead: "1729 = 1³ + 12³ = ", gold: "9³ + 10³" },
   identityNote: [
     "The taxicab number – the smallest number that is the sum of two cubes in two different ways. A tribute to ",
@@ -984,6 +984,27 @@ export const register = {
 
 export const registrationClosesAt = Date.parse(register.fee.closes);
 
+/**
+ * The prize money terms, shown in a pop-up. It opens from the line at the bottom of the Prizes
+ * section, and from any FAQ answer that contains `faqLink` word for word.
+ */
+export const prizeTerms = {
+  link: "* Terms and Conditions apply",
+  faqLink: "Prize Money: Terms and Conditions",
+  eyebrow: "Prize money",
+  title: "Terms and Conditions",
+  items: [
+    "The first prize of ₹1,00,000 is the total prize amount. It is not given in full to each winner.",
+    "The amount will be shared among the winning students. Each winner will receive only their share.",
+    "Only students who qualified through Level 2 and take part in the Grand Finale in person are eligible.",
+    "Each winner's share will be given through the school, in coordination with the parents. Any applicable tax will be as per Government of India rules.",
+    "A share cannot be transferred to another person.",
+    "Malpractice, impersonation or breaking the quiz rules will lead to disqualification and loss of the prize.",
+    "The decision of the judges and the R&R Department is final.",
+  ],
+  close: "Close",
+};
+
 export const faq = {
   eyebrow: "FAQs",
   title: "Frequently asked questions",
@@ -1032,6 +1053,10 @@ export const faq = {
     {
       q: "What are the prizes?",
       a: "The first prize is ₹1,00,000, along with many more exciting prizes and rewards — trophies and medals for finalists, a Ramanujan Scholar certificate for every Level 2 qualifier and an e-certificate for every participant.",
+    },
+    {
+      q: "Will one student receive the full ₹1,00,000?",
+      a: "No. ₹1,00,000 is the total first prize amount, and it will be shared among the winning students. Please read the Prize Money: Terms and Conditions.",
     },
     {
       q: "Can parents attend the Grand Finale?",

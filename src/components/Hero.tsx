@@ -3,13 +3,11 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   ChevronLeft,
   ChevronRight,
   Clock,
   FileText,
   ListChecks,
-  ScrollText,
   Trophy,
 } from "lucide-react";
 import {
@@ -31,7 +29,7 @@ import {
   type PointerEvent,
 } from "react";
 import portrait from "@/assets/ramanujan.jpg";
-import { calendar, gallery, hero, level2Exam, register, registrationClosesAt } from "@/content/site";
+import { calendar, finaleCountdown, gallery, hero, level2Exam, register, registrationClosesAt } from "@/content/site";
 import { useDeadlineReached } from "@/hooks/useNow";
 import { usePreloaderDone } from "@/lib/preloader";
 import { publicHref, registerLinkProps } from "@/lib/registerLink";
@@ -78,8 +76,9 @@ function subscribeVisibility(onChange: () => void) {
 }
 const isPageVisible = () => document.visibilityState === "visible";
 
-const LEVEL2_STARTS = Date.parse(level2Exam.startsAt);
 const LEVEL2_ENDS = Date.parse(level2Exam.endsAt);
+const FINALE_STARTS = Date.parse(finaleCountdown.startsAt);
+const FINALE_ENDS = Date.parse(finaleCountdown.endsAt);
 
 /**
  * The hero fills exactly one screen: the text blocks keep their size and the portrait takes
@@ -88,18 +87,18 @@ const LEVEL2_ENDS = Date.parse(level2Exam.endsAt);
  *
  * It is also a slider: slide 0 is the Olympiad (wordmark and portrait), the others are photos
  * from Level 1. Only the background and the words above the buttons change; the buttons, the
- * Level 2 countdown and the results PDFs stay where they are on every slide.
+ * finale countdown and any results PDFs stay where they are on every slide.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const registrationClosed = useDeadlineReached(registrationClosesAt);
-  // Once registration has closed, the hero offers the Level 2 test and the Level 1 result check.
+  // Once registration has closed, the hero offers the Level 2 test, then the result check.
   const result = registrationClosed ? activeRound : null;
   const documents = result?.documents ?? [];
-  // Once the Level 2 test starts, the countdown makes way for "live", then "over".
   const level2Over = useDeadlineReached(LEVEL2_ENDS);
-  const level2Ended = level2Over ? level2Exam.over : level2Exam.live;
-  const note = registrationClosed ? (level2Over ? level2Exam.results.note : level2Exam.note) : hero.ctaNote;
+  // Once the finale day begins, the countdown makes way for "live", then "over".
+  const finaleEnded = useDeadlineReached(FINALE_ENDS) ? finaleCountdown.over : finaleCountdown.live;
+  const note = registrationClosed ? (level2Over && result ? result.heroNote : level2Exam.note) : hero.ctaNote;
 
   // Slider state.
   const [slide, setSlide] = useState(0);
@@ -435,13 +434,15 @@ export function Hero() {
               variants={rise}
               className="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5 sm:gap-3 lg:justify-start"
             >
-              {registrationClosed && level2Over ? (
-                // The test is over: the same place now tells students when the results come out.
-                <p className={cn(PRIMARY_BUTTON, "cursor-default pr-5 hover:translate-y-0 sm:pr-7 lg:pr-5 xl:pr-7", onPhoto && "ring-1 ring-ivory-50/30")}>
-                  <CalendarDays aria-hidden className="size-5 shrink-0 text-gold-300 max-[359px]:hidden dark:text-forest-950" />
-                  <span className="sm:hidden">{level2Exam.results.short}</span>
-                  <span className="hidden sm:inline">{level2Exam.results.label}</span>
-                </p>
+              {level2Over && result ? (
+                // The test is over, so the result check takes the place of the Start Level 2 button.
+                <a {...resultLinkProps} className={cn(PRIMARY_BUTTON, onPhoto && "ring-1 ring-ivory-50/30")}>
+                  <span className="sm:hidden">{result.button.short}</span>
+                  <span className="hidden sm:inline">{result.button.label}</span>
+                  <span className={ARROW_DISC}>
+                    <ArrowRight aria-hidden className="size-4" />
+                  </span>
+                </a>
               ) : registrationClosed ? (
                 <a
                   href={level2Exam.url}
@@ -461,7 +462,7 @@ export function Hero() {
                   </span>
                 </a>
               )}
-              {result && (
+              {result && !level2Over && (
                 <a
                   {...resultLinkProps}
                   className={cn(
@@ -474,22 +475,6 @@ export function Hero() {
                   {/* The full label on tablets, where the row has room; the short one elsewhere */}
                   <span className="sm:max-lg:hidden">{result.button.short}</span>
                   <span className="hidden sm:max-lg:inline">{result.button.label}</span>
-                </a>
-              )}
-              {registrationClosed && (
-                <a
-                  href={level2Exam.instructions.href}
-                  className={cn(
-                    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 px-4 text-sm font-bold whitespace-nowrap transition-colors sm:min-h-14 sm:px-6 sm:text-[0.9375rem] lg:min-h-12 lg:px-4 lg:text-sm xl:min-h-14 xl:px-6 xl:text-[0.9375rem]",
-                    onPhoto
-                      ? "border-gold-300/60 bg-forest-950/35 text-gold-200 backdrop-blur-sm hover:border-gold-300"
-                      : "border-gold-500/60 bg-gold-300/25 text-forest-900 hover:border-gold-500 dark:bg-gold-300/10 dark:text-gold-300",
-                  )}
-                >
-                  <ScrollText aria-hidden className="size-4 shrink-0" />
-                  {/* Short label on small phones, where three buttons share the row */}
-                  <span className="sm:hidden">{level2Exam.instructions.short}</span>
-                  <span className="hidden sm:inline">{level2Exam.instructions.label}</span>
                 </a>
               )}
             </motion.div>
@@ -508,7 +493,7 @@ export function Hero() {
 
           {registrationClosed && (
             <>
-              {/* Phones and tablets: the Level 2 countdown over the results PDFs, in one slim card */}
+              {/* Phones and tablets: the finale countdown, over the round's PDFs if it has any, in one slim card */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -518,14 +503,14 @@ export function Hero() {
                 <div className="px-3 py-2 sm:py-2.5">
                   <Countdown
                     compact
-                    target={LEVEL2_STARTS}
-                    label={level2Exam.countdownLabel}
-                    ended={level2Ended}
+                    target={FINALE_STARTS}
+                    label={finaleCountdown.label}
+                    ended={finaleEnded}
                   />
                 </div>
                 {documents.length > 0 && (
                   <ul
-                    aria-label="Level 1 results (PDF)"
+                    aria-label={`${result?.documentsLabel ?? "Results"} (PDF)`}
                     className="grid grid-cols-2 divide-x divide-line border-t border-line"
                   >
                     {documents.map((doc) => {
@@ -541,7 +526,7 @@ export function Hero() {
                             <Icon aria-hidden className="hidden size-5 shrink-0 text-accent min-[360px]:block sm:size-6" />
                             <span className="min-w-0">
                               <span className="block text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-accent sm:text-[0.6875rem]">
-                                View PDF
+                                {result?.documentsLabel ?? "View PDF"}
                               </span>
                               <span className="block font-serif text-[0.9375rem] font-medium leading-tight text-ink sm:text-xl">
                                 <span className="sm:hidden">{doc.short}</span>
@@ -560,7 +545,7 @@ export function Hero() {
                 )}
               </motion.div>
 
-              {/* Wide screens, right rail: one card with the Level 2 countdown and the results PDFs */}
+              {/* Wide screens, right rail: one card with the finale countdown, and the round's PDFs if it has any */}
               <motion.div
                 variants={stagger}
                 initial="hidden"
@@ -573,16 +558,16 @@ export function Hero() {
                 >
                   <p className="flex items-center justify-center gap-2 bg-brand px-4 py-2.5 text-xs font-bold uppercase tracking-[0.2em] whitespace-nowrap text-on-brand xl:tracking-[0.26em]">
                     <Clock aria-hidden className="size-4 shrink-0" />
-                    {level2Exam.when}
+                    {finaleCountdown.when}
                   </p>
                   <div className="px-4 pb-3 pt-3.5">
-                    <Countdown target={LEVEL2_STARTS} label={level2Exam.countdownLabel} ended={level2Ended} />
+                    <Countdown target={FINALE_STARTS} label={finaleCountdown.label} ended={finaleEnded} />
                   </div>
                   {documents.length > 0 && (
                     <>
                       <p className="flex items-center gap-2 border-t border-line px-4 pb-1 pt-3 text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-accent">
                         <FileText aria-hidden className="size-3.5" />
-                        Level 1 results
+                        {result?.documentsLabel ?? "Results"}
                       </p>
                       <ul className="divide-y divide-line">
                         {documents.map((doc) => {

@@ -5,6 +5,8 @@ export type Student = {
   name: string;
   grade: string;
   branch: string;
+  /** As it should be shown, e.g. "74 / 100". Empty when the table has none. */
+  score: string;
   status: string;
 };
 
@@ -31,6 +33,8 @@ export type ResultRound = {
   id: string;
   /** The level whose results these are, e.g. "Level 1". */
   level: string;
+  /** Its place in `journey.steps` (0 = Level 1), where the Levels funnel shows the button. */
+  journeyStep: number;
   /** What the qualifiers move on to, e.g. "Level 2" or "the Grand Finale". */
   qualifiesFor: string;
 
@@ -41,6 +45,8 @@ export type ResultRound = {
 
   /** Results PDFs, shown in the hero in place of the eligibility card. */
   documents?: ResultDocument[];
+  /** Small heading above those PDFs, e.g. "Level 1 results". */
+  documentsLabel?: string;
 
   /** Heading and help text of the pop-up form. */
   title: string;
@@ -49,10 +55,12 @@ export type ResultRound = {
   placeholder: string;
   hint: string;
   submit: string;
+  /** Show each student's score. The table then needs a `Score` column. */
+  showScore?: boolean;
 
   /** Shown when the number is on the list with a qualifying status. */
   qualified: { title: string; text: string; next: NextStep[]; note: string };
-  /** Shown when the number is not on the list (or its status is not a qualifying one). */
+  /** Shown when the student's status is not a qualifying one. */
   notQualified: {
     title: string;
     text: string;
@@ -60,6 +68,13 @@ export type ResultRound = {
     /** Optional closing line shown last, e.g. "Better luck in RGO 2027!" */
     signoff?: string;
   };
+
+  /**
+   * Shown when the number is not in the table at all. Set it when the table lists every student
+   * who took the test. Leave it out when the table lists qualifiers only: a number that is not
+   * there then counts as not qualified.
+   */
+  notFound?: { title: string; text: string; note: string };
 
   /** Statuses that count as qualified. Default: any status that starts with "Qualified". */
   isQualified?: (status: string) => boolean;

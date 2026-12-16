@@ -1,12 +1,12 @@
-import { level1 } from "./rounds/level-1";
+import { level2 } from "./rounds/level-2";
 import type { ResultRound } from "./types";
 
 /**
  * The level whose results students can check right now.
- * When Level 2 results are ready, add `rounds/level-2.ts` (and its students file) and point
- * this at it. Set it to `null` to take the result check off the site.
+ * When the Grand Finale results are ready, add `rounds/finale.ts` (and its students file) and
+ * point this at it. Set it to `null` to take the result check off the site.
  */
-export const activeRound: ResultRound | null = level1;
+export const activeRound: ResultRound | null = level2;
 
 /**
  * Every result button is a link to this address, so a result check can also be shared as
