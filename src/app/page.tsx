@@ -1,11 +1,11 @@
 import { About } from "@/components/About";
 import { DatesCalendar } from "@/components/DatesCalendar";
 import { Faq } from "@/components/Faq";
+import { Finalists } from "@/components/Finalists";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
-import { Instructions } from "@/components/Instructions";
 import { Journey } from "@/components/Journey";
 import { MathQuest } from "@/components/MathQuest";
 import { MilestonePopup } from "@/components/MilestonePopup";
@@ -24,11 +24,11 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Instructions />
+        {/* The Level 2 information section (<Instructions />) is parked: see "Level 2 information (parked)" in the README. */}
         <DatesCalendar />
         <About />
         <Gallery />
-        <Journey />
+        <Journey finalists={<Finalists />} />
         <MathQuest />
         <Prizes />
         <Puzzles />

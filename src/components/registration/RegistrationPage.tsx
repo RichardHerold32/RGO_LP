@@ -1,4 +1,4 @@
-import { ArrowLeft, Phone } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { RegistrationForm } from "@/components/registration/RegistrationForm";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -92,13 +92,9 @@ export function RegistrationPage() {
       <footer className="border-t border-line bg-surface">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>{footer.org}</p>
-          <a
-            href={`tel:${footer.phone}`}
-            className="inline-flex items-center gap-2 font-bold text-brand"
-          >
-            <Phone aria-hidden className="size-4" />
-            {footer.convenorLabel}: {footer.convenor}, {footer.phone}
-          </a>
+          <p className="font-bold text-brand">
+            {footer.contact.label}: {footer.contact.name}
+          </p>
         </div>
       </footer>
     </div>

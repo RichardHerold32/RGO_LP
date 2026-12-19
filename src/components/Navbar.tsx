@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
-import { footer, nav, register, registrationClosesAt } from "@/content/site";
+import { nav, register, registrationClosesAt } from "@/content/site";
 import { useDeadlineReached } from "@/hooks/useNow";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { registerLinkProps } from "@/lib/registerLink";
@@ -175,13 +175,6 @@ export function Navbar() {
               >
                 {registerLabel}
                 <ArrowUpRight aria-hidden className="size-4" />
-              </a>
-              <a
-                href={`tel:${footer.phone}`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ivory-50/25 px-5 font-semibold"
-              >
-                <Phone aria-hidden className="size-4 text-gold-300" />
-                {footer.phone}
               </a>
             </div>
           </motion.div>

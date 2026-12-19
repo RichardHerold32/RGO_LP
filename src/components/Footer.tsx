@@ -1,4 +1,4 @@
-import { ArrowUpRight, Phone, User, Users } from "lucide-react";
+import { ArrowUpRight, Building2 } from "lucide-react";
 import { footer, hero, nav } from "@/content/site";
 import { Logo } from "./Logo";
 import { Container } from "./ui/Section";
@@ -35,47 +35,14 @@ export function Footer() {
           </ul>
         </nav>
 
-        {/* Convenor card with tap-to-call */}
+        {/* Contact: the R&R Department (no personal names or numbers) */}
         <div className="rounded-3xl border border-gold-400/30 bg-ivory-50/[0.04] p-6 md:col-span-2 lg:col-span-1">
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold-300">
-            {footer.convenorLabel}
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold-300">{footer.contact.label}</p>
+          <p className="mt-2 flex items-center gap-3 font-serif text-2xl font-medium text-ivory-50">
+            <Building2 aria-hidden className="size-6 shrink-0 text-gold-300" />
+            {footer.contact.name}
           </p>
-          <p className="mt-2 font-serif text-2xl font-medium text-ivory-50">{footer.convenor}</p>
-          <a
-            href={`tel:${footer.phone}`}
-            aria-label={`${footer.phoneLabel}: ${footer.phone}`}
-            className="group mt-5 flex min-h-14 items-center gap-3 rounded-full bg-gold-400 py-2 pl-2 pr-6 font-bold text-forest-950 transition-colors hover:bg-gold-300"
-          >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-forest-950 text-gold-300 transition-transform group-hover:rotate-12">
-              <Phone aria-hidden className="size-4" />
-            </span>
-            <span className="font-serif text-2xl font-medium leading-none tracking-wide tabular-nums">
-              {footer.phone}
-            </span>
-          </a>
-        </div>
-      </Container>
-
-      {/* Event coordination contacts with tap-to-call */}
-      <Container className="mt-10">
-        <div className="flex flex-col gap-x-8 gap-y-3 rounded-3xl border border-gold-400/60 bg-ivory-50/[0.04] px-6 py-4 lg:flex-row lg:items-center lg:justify-center lg:rounded-full lg:py-3">
-          <p className="flex items-center gap-3 font-serif text-lg font-semibold text-ivory-50">
-            <Users aria-hidden className="size-6 shrink-0 text-gold-300" />
-            {footer.coordinationLabel}
-          </p>
-          {footer.coordinators.map((person) => (
-            <a
-              key={person.phone}
-              href={`tel:${person.phone}`}
-              aria-label={`Call ${person.name}: ${person.phone}`}
-              className="flex min-h-10 items-center gap-3 border-t border-gold-400/30 pt-3 text-[0.9375rem] font-semibold text-ivory-50 transition-colors hover:text-gold-300 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
-            >
-              <User aria-hidden className="size-5 shrink-0 text-gold-300" />
-              <span>
-                {person.name} – <span className="tabular-nums">{person.phone}</span>
-              </span>
-            </a>
-          ))}
+          <p className="mt-3 text-[0.9375rem] leading-relaxed">{footer.contact.note}</p>
         </div>
       </Container>
 

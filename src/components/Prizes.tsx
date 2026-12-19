@@ -1,4 +1,4 @@
-import { Award, ScrollText, ShieldCheck, Trophy } from "lucide-react";
+import { Award, Gift, ScrollText, ShieldCheck, Trophy } from "lucide-react";
 import { prizes, prizeTerms } from "@/content/site";
 import { PrizeTermsLink } from "./PrizeTerms";
 import { CountUp } from "./ui/CountUp";
@@ -6,7 +6,7 @@ import { Reveal } from "./ui/Reveal";
 import { Container, SectionHeading } from "./ui/Section";
 import { Tilt } from "./ui/Tilt";
 
-const ICONS = { trophy: Trophy, award: Award, scroll: ScrollText, shield: ShieldCheck } as const;
+const ICONS = { gift: Gift, award: Award, scroll: ScrollText, shield: ShieldCheck } as const;
 
 export function Prizes() {
   return (
@@ -29,7 +29,7 @@ export function Prizes() {
           className="mb-6 lg:mb-8"
         />
 
-        {/* Spotlight on the first prize */}
+        {/* Spotlight on the first prize, with the second below it */}
         <Reveal>
           <div className="relative mx-auto flex max-w-4xl flex-col items-center py-10 text-center sm:py-14">
             <div
@@ -49,8 +49,16 @@ export function Prizes() {
             <p className="text-gold-gradient relative overflow-hidden font-serif text-[clamp(4rem,19vw,11.5rem)] font-semibold leading-[1.05] tracking-tight">
               <CountUp to={prizes.first.amount} prefix="₹" duration={2.4} />
             </p>
-            <p className="mt-2 rounded-full border border-gold-400/40 bg-forest-950/60 px-5 py-2 text-sm font-semibold text-ivory-50/90 backdrop-blur-sm sm:text-base">
-              {prizes.first.note}
+            <p className="mt-1 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1">
+              <span className="text-sm font-bold uppercase tracking-[0.4em] text-gold-300 sm:text-base">
+                {prizes.second.label}
+              </span>
+              <span className="text-gold-gradient font-serif text-[clamp(2.75rem,10vw,5.5rem)] font-semibold leading-[1.05] tracking-tight">
+                <CountUp to={prizes.second.amount} prefix="₹" duration={2} />
+              </span>
+            </p>
+            <p className="mt-4 rounded-full border border-gold-400/40 bg-forest-950/60 px-5 py-2 text-sm font-semibold text-ivory-50/90 backdrop-blur-sm sm:text-base">
+              {prizes.note}
             </p>
           </div>
         </Reveal>

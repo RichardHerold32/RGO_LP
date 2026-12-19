@@ -57,8 +57,6 @@ export const hero = {
     {
       photo: "RGO2026_Level1_Best_14.jpg",
       alt: "A teacher invigilating as students answer Level 1 questions at blue desks",
-      eyebrow: "Level 1 · 9 December 2026",
-      title: "Level 1, done and dusted",
       lead: "Students across our schools took the 60-minute online test in their own computer labs.",
       link: { label: "See the gallery", href: "#gallery" },
     },
@@ -67,13 +65,14 @@ export const hero = {
       alt: "Students taking the Level 1 online test in a computer lab, with the RGO 2026 title slide on the projector screen",
       eyebrow: "Level 2 results are out",
       title: "See your result",
-      lead: "Enter your hall ticket number to see your Level 2 score. The finale is on Tuesday, 22 December.",
+      lead: "Enter your hall ticket number to see your Level 2 score. The finale is on Tuesday, 22 December, at 1:30 pm.",
     },
   ] as {
     photo: string;
     alt: string;
-    eyebrow: string;
-    title: string;
+    /** Small line above the title, and the title. Both may be left out. */
+    eyebrow?: string;
+    title?: string;
     lead: string;
     link?: { label: string; href: string };
   }[],
@@ -89,15 +88,15 @@ export const level2Exam = {
 };
 
 /**
- * The Level 3 (Grand Finale) countdown in the hero. The start time is not announced yet, so it
- * counts to the beginning of the day; put the real time in `startsAt` when it is. Times are IST.
+ * The Level 3 (Grand Finale) countdown in the hero: to 1:30 pm on the day, then the "live" text
+ * for the rest of that day, then the "over" text. Times are IST.
  */
 export const finaleCountdown = {
-  startsAt: "2026-12-22T00:00:00+05:30",
+  startsAt: "2026-12-22T13:30:00+05:30",
   endsAt: "2026-12-23T00:00:00+05:30",
-  when: "Level 3 · 22 Dec 2026",
+  when: "Level 3 · 22 Dec · 1:30 pm",
   label: "Grand Finale starts in",
-  live: "The Grand Finale is today. All the best!",
+  live: "The Grand Finale is on today. Watch it live on the Pallavi media channels.",
   over: "The Grand Finale has ended. Thank you for taking part!",
 };
 
@@ -270,7 +269,7 @@ export const instructions = {
         icon: "trophy",
         label: "Next stage",
         value: [
-          "Top students of each grade go to the ",
+          "The top 8 students of each grade go to the ",
           { b: "Grand Finale quiz" },
           " on Tuesday, 22 December 2026 (National Mathematics Day) at DPS Nacharam",
         ],
@@ -475,8 +474,8 @@ export const instructions = {
           what: "Level 2 online test in your school computer lab, 10:30 am – 12:00 noon (report and log in by 10:15 am)",
           highlight: true,
         },
-        { when: "After Level 2", what: "Results and the Grand Finale qualifiers shared through schools" },
-        { when: "Tuesday, 22 December 2026", what: "Grand Finale quiz at DPS Nacharam – National Mathematics Day" },
+        { when: "Wednesday, 16 December 2026", what: "Level 2 results – the 24 Grand Finale qualifiers are listed in the Levels section" },
+        { when: "Tuesday, 22 December 2026", what: "Grand Finale quiz at DPS Nacharam, 1:30 pm (report by 1:00 pm) – National Mathematics Day" },
       ] as { when: string; what: string; highlight?: boolean }[],
       closing: "All the best!",
     },
@@ -536,13 +535,12 @@ export const calendar = {
       to: 22,
       tag: "Grand Finale",
       date: "22 DEC",
-      note: "Live quiz · Tuesday",
-      detail:
-        "The Ramanujan Math Quest at DPS Nacharam, with the prize ceremony on National Mathematics Day.",
+      note: "1:30 pm · DPS Nacharam",
+      detail: "Grand Finale · 1:30 pm · DPS Nacharam · live on the Pallavi media channels.",
       featured: true,
     },
   ],
-  prize: { tag: "1st Prize", amount: 100000, note: "+ many more exciting prizes" },
+  prize: { tag: "1st Prize", amount: 100000, note: "2nd Prize ₹50,000 · mementos for all finalists" },
 };
 
 export const about = {
@@ -554,8 +552,8 @@ export const about = {
   stats: [
     { value: 25, label: "multiple-choice questions in Level 1" },
     { value: 100, label: "students of each grade qualify for Level 2" },
-    { value: 6, label: "students of each grade reach the finale" },
-    { value: 18, label: "finalists in the live on-stage quiz" },
+    { value: 8, label: "students of each grade reach the finale" },
+    { value: 24, label: "finalists in the live Grand Finale quiz" },
   ],
   why: [
     {
@@ -613,13 +611,13 @@ export const journey = {
       points: [
         "90-minute online examination · 25 questions",
         "100 marks · +4 for a correct answer, −1 for a wrong one",
-        "Top 6 students of each grade reach the finale",
+        "Top 8 students of each grade reach the finale",
       ],
     },
     {
       mark: "★",
       numeral: "03",
-      stage: "Top 6 of each grade · 18 finalists",
+      stage: "Top 8 of each grade · 24 finalists",
       level: "Grand Finale",
       title: "Ramanujan Math Quest",
       day: "2026-12-22",
@@ -627,7 +625,7 @@ export const journey = {
       place: "DPS Nacharam",
       finale: true,
       points: [
-        "A live on-stage quiz for the 18 finalists",
+        "A live quiz for the 24 finalists, in 4 teams of 6",
         "Prize ceremony on National Mathematics Day",
         "Parents of finalists are warmly invited",
       ],
@@ -728,43 +726,83 @@ export const quest = {
       text: string;
     }[],
   },
+  /** The finale day: the card at the top of the section. */
   finale: {
-    eyebrow: "Level 03 · RGO 2026",
-    title: "The Grand Finale",
-    sub: "Ramanujan Math Quest 2026",
-    strap: "The Ultimate Mathematical Showdown",
+    eyebrow: "Level 03 · Grand Finale",
+    title: "Ramanujan Math Quest 2026",
+    sub: "The Grand Quiz Challenge",
     facts: [
       { icon: "calendar", label: "Date", value: "Tuesday, 22 December 2026", note: "National Mathematics Day" },
       { icon: "pin", label: "Venue", value: "DPS Nacharam", note: "Hyderabad" },
+      { icon: "clock", label: "Time", value: "1:30 pm onwards", note: "Reporting by 1:00 pm" },
       {
-        icon: "clock",
-        label: "Reporting time",
-        value: "To be announced",
-        note: "Details will be shared with schools",
-        pending: true,
-      },
-      {
-        icon: "list",
-        label: "Quiz format",
-        value: "To be announced",
-        note: "Rounds and rules will be shared soon",
-        pending: true,
+        icon: "users",
+        label: "Finalists",
+        value: "24 in all",
+        note: "The top 8 students from each of Grades 6, 7 and 8",
+        link: { label: "See the finalists", href: "#finalists" },
       },
     ] as {
-      icon: "calendar" | "pin" | "clock" | "list";
+      icon: "calendar" | "pin" | "clock" | "users";
       label: string;
       value: string;
       note: string;
-      pending?: boolean;
+      link?: { label: string; href: string };
     }[],
-    host: {
-      label: "Finale host",
-      name: "Delhi Public School, Nacharam",
-      logo: { file: "logos/dps.png", alt: "Delhi Public School crest" },
-    },
-    tagline: "Think Fast. Think Deep. Think Mathematical.",
+    live: { label: "Live telecast", text: "Streamed live on the Pallavi media channels." },
+    parents: "Parents of finalists are warmly invited.",
     watermark: "03",
   },
+  /** How the quiz is played. Team names are not published: teams are shown by colour only. */
+  format: {
+    eyebrow: "Format",
+    title: "Four teams, four rounds",
+    text: "The finalists form 4 teams of 6 by a lucky draw on stage. Each team mixes grades and schools, with not more than 2 students from one school. Teams compete across four quiz rounds:",
+    rules: [
+      { value: "4", label: "teams" },
+      { value: "6", label: "finalists in each team" },
+      { value: "2", label: "at most from one school" },
+    ],
+    roundLabel: "Round",
+    rounds: [
+      {
+        icon: "mathematicians",
+        title: "Scientio Fabio",
+        text: "Famous mathematicians, especially Indian mathematicians, and their contributions",
+      },
+      { icon: "clock", title: "Beat the Clock", text: "Quick answers, speed and accuracy" },
+      { icon: "clues", title: "Decode It!", text: "Crack the audio and visual clues" },
+      {
+        icon: "champions",
+        title: "Champions’ Challenge",
+        text: "The ultimate test of mathematical knowledge, logic and teamwork",
+      },
+    ] as { icon: "mathematicians" | "clock" | "clues" | "champions"; title: string; text: string }[],
+  },
+  /** Only the 1st and 2nd prizes are published; the 3rd and 4th amounts are not final. */
+  prizes: {
+    label: "Prizes",
+    items: [
+      { label: "1st Prize", value: "₹1,00,000" },
+      { label: "2nd Prize", value: "₹50,000" },
+      { label: "All finalists", value: "Certificates and mementos" },
+    ],
+    terms: "* Terms and conditions apply",
+  },
+};
+
+/**
+ * The Grand Finale qualifiers, listed under the Levels funnel. The names come from the Level 2
+ * results (`src/results/rounds/level-2.students.ts`); only name, grade and branch are shown.
+ */
+export const finalists = {
+  eyebrow: "Level 2 result",
+  title: "The 24 finalists",
+  lead: "The top 8 students of each grade, listed in alphabetical order. They meet at the Grand Finale on Tuesday, 22 December 2026.",
+  gradeLabel: "Grade",
+  countLabel: "finalists",
+  /** The hero button that jumps to the list, shown next to the result check once Level 2 is over. */
+  button: { label: "See the 24 Finalists", short: "Finalists", href: "#finalists" },
 };
 
 export const prizes = {
@@ -774,10 +812,11 @@ export const prizes = {
   first: {
     label: "1st Prize",
     amount: 100000,
-    note: "+ many more exciting prizes and rewards",
   },
+  second: { label: "2nd Prize", amount: 50000 },
+  note: "Certificates and mementos for all finalists",
   recognition: [
-    { icon: "trophy", title: "Trophies & medals", text: "for all Grand Finale students" },
+    { icon: "gift", title: "Mementos", text: "for all Grand Finale students" },
     {
       icon: "award",
       title: "Ramanujan Scholar",
@@ -1044,7 +1083,7 @@ export const faq = {
     },
     {
       q: "Who goes to Level 2 and the Grand Finale?",
-      a: "The top 100 students of each grade move to Level 2 (and every school is represented). The top 6 of each grade reach the Grand Finale.",
+      a: "The top 100 students of each grade move to Level 2 (and every school is represented). The top 8 of each grade (24 finalists in all) reach the Grand Finale.",
     },
     {
       q: "Where is Level 2 held?",
@@ -1052,19 +1091,19 @@ export const faq = {
     },
     {
       q: "What are the prizes?",
-      a: "The first prize is ₹1,00,000, along with many more exciting prizes and rewards — trophies and medals for finalists, a Ramanujan Scholar certificate for every Level 2 qualifier and an e-certificate for every participant.",
+      a: "The first prize is ₹1,00,000 and the second prize is ₹50,000. Every finalist receives a certificate and a memento, every Level 2 qualifier a Ramanujan Scholar certificate, and every participant an e-certificate. Terms and conditions apply.",
     },
     {
       q: "Will one student receive the full ₹1,00,000?",
-      a: "No. ₹1,00,000 is the total first prize amount, and it will be shared among the winning students. Please read the Prize Money: Terms and Conditions.",
+      a: "No. ₹1,00,000 is the total first prize amount. It is shared equally among the members of the winning team and paid through the schools. Please read the Prize Money: Terms and Conditions.",
     },
     {
       q: "Can parents attend the Grand Finale?",
-      a: "Yes. Parents of finalists are warmly invited to the Grand Finale on 22 December at DPS Nacharam.",
+      a: "Yes. Parents of finalists are warmly invited to the Grand Finale at DPS Nacharam on 22 December, from 1:30 pm. It is also streamed live on the Pallavi media channels.",
     },
     {
       q: "Whom do I contact with a question?",
-      a: "Your School Level Coordinator or Class Teacher first. For anything else, the Event Convenor, Mr. Manikanta Chandana, 9000188076.",
+      a: "Your School Level Coordinator or Class Teacher first. For anything else, please contact the R&R Department.",
     },
   ],
 };
@@ -1072,13 +1111,10 @@ export const faq = {
 export const footer = {
   name: "Ramanujan Ganit Olympiad 2026",
   org: "Ganit Utsav 2026 · R&R Department, DPS & Pallavi Group of Schools",
-  convenorLabel: "Event Convenor",
-  convenor: "Mr. Manikanta Chandana",
-  phoneLabel: "Phone",
-  phone: "9000188076",
-  coordinationLabel: "R&R Department Event Coordination",
-  coordinators: [
-    { name: "Mr. Santhosh", phone: "9542223383" },
-    { name: "Mr. Venkatesh", phone: "9281161882" },
-  ],
+  /** No personal names or phone numbers anywhere on the site: questions go to the R&R Department. */
+  contact: {
+    label: "Contact",
+    name: "R&R Department",
+    note: "For any question, please speak to your School Level Coordinator or Class Teacher first.",
+  },
 };

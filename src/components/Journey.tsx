@@ -2,7 +2,7 @@
 
 import { ArrowRight, CalendarDays, Check, MapPin, Users } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { journey } from "@/content/site";
 import { useNow } from "@/hooks/useNow";
 import { dayPhase, type Phase } from "@/lib/dates";
@@ -29,7 +29,8 @@ const TIER_SHAPE = [
   "polygon(18% 0, 82% 0, 75% 100%, 25% 100%)",
 ];
 
-export function Journey() {
+/** `finalists`: the Grand Finale qualifiers, shown under the funnel (rendered on the server). */
+export function Journey({ finalists }: { finalists?: ReactNode }) {
   const now = useNow();
   const phases = steps.map((step) => (now === null ? null : dayPhase(now, step.day)));
   const [picked, setPicked] = useState<number | null>(null);
@@ -234,6 +235,8 @@ export function Journey() {
             </div>
           </Reveal>
         </div>
+
+        {finalists}
       </Container>
     </section>
   );

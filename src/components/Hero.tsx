@@ -9,6 +9,7 @@ import {
   FileText,
   ListChecks,
   Trophy,
+  Users,
 } from "lucide-react";
 import {
   motion,
@@ -29,7 +30,16 @@ import {
   type PointerEvent,
 } from "react";
 import portrait from "@/assets/ramanujan.jpg";
-import { calendar, finaleCountdown, gallery, hero, level2Exam, register, registrationClosesAt } from "@/content/site";
+import {
+  calendar,
+  finaleCountdown,
+  finalists,
+  gallery,
+  hero,
+  level2Exam,
+  register,
+  registrationClosesAt,
+} from "@/content/site";
 import { useDeadlineReached } from "@/hooks/useNow";
 import { usePreloaderDone } from "@/lib/preloader";
 import { publicHref, registerLinkProps } from "@/lib/registerLink";
@@ -404,13 +414,23 @@ export function Hero() {
                       active ? "opacity-100 delay-200" : "invisible opacity-0",
                     )}
                   >
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-gold-300 sm:text-xs">
-                      {photo.eyebrow}
-                    </p>
-                    <p className="mx-auto mt-1 max-w-md font-serif text-2xl font-medium leading-tight text-balance text-ivory-50 sm:mt-1.5 sm:text-4xl lg:mx-0 lg:text-[1.875rem] xl:text-[2.5rem]">
-                      {photo.title}
-                    </p>
-                    <p className="mx-auto mt-1.5 hidden max-w-md text-sm leading-relaxed text-pretty text-ivory-50/80 tall:block sm:mt-2 sm:text-base lg:mx-0 lg:text-sm xl:text-base">
+                    {photo.eyebrow && (
+                      <p className="text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-gold-300 sm:text-xs">
+                        {photo.eyebrow}
+                      </p>
+                    )}
+                    {photo.title && (
+                      <p className="mx-auto mt-1 max-w-md font-serif text-2xl font-medium leading-tight text-balance text-ivory-50 sm:mt-1.5 sm:text-4xl lg:mx-0 lg:text-[1.875rem] xl:text-[2.5rem]">
+                        {photo.title}
+                      </p>
+                    )}
+                    {/* Without a title, the lead is all the slide says, so it shows on short screens too */}
+                    <p
+                      className={cn(
+                        "mx-auto max-w-md text-sm leading-relaxed text-pretty text-ivory-50/80 sm:text-base lg:mx-0 lg:text-sm xl:text-base",
+                        photo.title ? "mt-1.5 hidden tall:block sm:mt-2" : "block",
+                      )}
+                    >
                       {photo.lead}
                       {photo.link && (
                         <>
@@ -475,6 +495,23 @@ export function Hero() {
                   {/* The full label on tablets, where the row has room; the short one elsewhere */}
                   <span className="sm:max-lg:hidden">{result.button.short}</span>
                   <span className="hidden sm:max-lg:inline">{result.button.label}</span>
+                </a>
+              )}
+              {level2Over && (
+                // Jumps to the Grand Finale qualifiers under the Levels funnel.
+                <a
+                  href={finalists.button.href}
+                  className={cn(
+                    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 px-4 text-sm font-bold whitespace-nowrap transition-colors sm:min-h-14 sm:px-6 sm:text-[0.9375rem] lg:min-h-12 lg:px-4 lg:text-sm xl:min-h-14 xl:px-6 xl:text-[0.9375rem]",
+                    onPhoto
+                      ? "border-gold-300/60 bg-forest-950/35 text-gold-200 backdrop-blur-sm hover:border-gold-300"
+                      : "border-gold-500/60 bg-gold-300/25 text-forest-900 hover:border-gold-500 dark:bg-gold-300/10 dark:text-gold-300",
+                  )}
+                >
+                  <Users aria-hidden className="size-4 shrink-0" />
+                  {/* Short label on small phones, where the two buttons share the row */}
+                  <span className="sm:hidden">{finalists.button.short}</span>
+                  <span className="hidden sm:inline">{finalists.button.label}</span>
                 </a>
               )}
             </motion.div>

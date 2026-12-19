@@ -78,7 +78,8 @@ export function tidyName(name: string) {
     .join(" ");
 }
 
-const defaultIsQualified = (status: string) => /^qualified/i.test(status.trim());
+/** Any status that starts with "Qualified". */
+export const defaultIsQualified = (status: string) => /^qualified/i.test(status.trim());
 
 export type Outcome =
   | { kind: "qualified"; student: Student }

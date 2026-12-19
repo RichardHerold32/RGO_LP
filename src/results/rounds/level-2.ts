@@ -7,7 +7,7 @@ export const level2: ResultRound = {
   qualifiesFor: "the Grand Finale",
 
   button: { label: "Check Level 2 Result", short: "Level 2 Result" },
-  heroNote: "Level 2 results are out · Grand Finale on Tuesday, 22 December",
+  heroNote: "Level 2 results are out · Grand Finale on Tuesday, 22 December, at 1:30 pm",
 
   title: "Level 2 result",
   lead: "Enter the registration number printed on your e-hall ticket to see your Level 2 score and whether you have qualified for the Grand Finale.",
@@ -23,9 +23,10 @@ export const level2: ResultRound = {
     next: [
       { label: "Finale", value: "Ramanujan Math Quest – The Grand Quiz Challenge" },
       { label: "Date", value: "Tuesday, 22 December 2026" },
+      { label: "Time", value: "1:30 pm onwards · report by 1:00 pm" },
       { label: "Venue", value: "DPS Nacharam, Hyderabad" },
     ],
-    note: "The reporting time and quiz format will be shared with your school. All the best!",
+    note: "Teams of 6 are formed by a lucky draw on stage. All the best!",
   },
   notQualified: {
     title: "Not qualified",

@@ -1,26 +1,31 @@
 import {
   ArrowDown,
+  ArrowRight,
   CalendarDays,
   Clock,
   DraftingCompass,
+  GraduationCap,
+  HeartHandshake,
   Infinity as InfinityIcon,
-  ListChecks,
   MapPin,
   Puzzle,
+  ScanEye,
   Timer,
+  Trophy,
+  Tv,
+  Users,
   Waypoints,
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
 import { quest } from "@/content/site";
-import { publicHref } from "@/lib/registerLink";
 import { cn } from "@/lib/utils";
+import { PrizeTermsLink } from "./PrizeTerms";
 import { Reveal } from "./ui/Reveal";
 import { RichText } from "./ui/RichText";
 import { Container, SectionHeading } from "./ui/Section";
 
-const { names, pathway, inside, finale } = quest;
+const { names, pathway, inside, finale, format, prizes } = quest;
 
 const QUALITY_ICONS: Record<(typeof inside.qualities)[number]["icon"], LucideIcon> = {
   reasoning: DraftingCompass,
@@ -35,15 +40,22 @@ const FACT_ICONS: Record<(typeof finale.facts)[number]["icon"], LucideIcon> = {
   calendar: CalendarDays,
   pin: MapPin,
   clock: Clock,
-  list: ListChecks,
+  users: Users,
+};
+
+const ROUND_ICONS: Record<(typeof format.rounds)[number]["icon"], LucideIcon> = {
+  mathematicians: GraduationCap,
+  clock: Timer,
+  clues: ScanEye,
+  champions: Trophy,
 };
 
 const LABEL = "text-xs font-bold uppercase tracking-[0.2em]";
 
 /**
- * The Grand Finale (Level 3), Ramanujan Math Quest. It carries on from the welcome poster:
- * what the three names mean, the way to the finale, what the quiz looks for, and the day
- * itself. All of its words are in `quest` in `src/content/site.ts`.
+ * The Grand Finale (Level 3), Ramanujan Math Quest. First the finale itself (the day, the quiz
+ * format and the prizes), then what the three names mean, the way to the finale and what the
+ * quiz looks for. All of its words are in `quest` in `src/content/site.ts`.
  */
 export function MathQuest() {
   return (
@@ -66,8 +78,17 @@ export function MathQuest() {
           </Reveal>
         </div>
 
+        {/* The finale itself: the day, then how the quiz is played, then the prizes */}
+        <Reveal className="mt-10 lg:mt-14">
+          <Finale />
+        </Reveal>
+        <QuizFormat />
+        <Reveal className="mt-8 lg:mt-10">
+          <Prizes />
+        </Reveal>
+
         {/* What the three names mean, and how a student gets to the finale */}
-        <div className="mt-10 grid gap-5 sm:gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-14 grid gap-5 sm:gap-6 lg:mt-20 lg:grid-cols-2 lg:gap-8">
           <Reveal className="flex">
             <Names />
           </Reveal>
@@ -77,10 +98,6 @@ export function MathQuest() {
         </div>
 
         <Inside />
-
-        <Reveal className="mt-14 lg:mt-20">
-          <Finale />
-        </Reveal>
       </Container>
     </section>
   );
@@ -242,7 +259,7 @@ function Inside() {
   );
 }
 
-/** The day itself, drawn like the welcome poster: forest green, gold rules, faint geometry. */
+/** The finale day, drawn like the welcome poster: forest green, gold rules, faint geometry. */
 function Finale() {
   return (
     <article className="relative isolate overflow-hidden rounded-[2rem] border border-gold-400/40 bg-forest-950 text-ivory-50 shadow-card sm:rounded-[2.5rem]">
@@ -267,21 +284,18 @@ function Finale() {
         </span>
       </div>
 
-      <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-12 lg:p-14">
+      <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:p-14">
         <div className="text-center lg:text-left">
           <p className={cn(LABEL, "tracking-[0.26em] text-gold-300")}>{finale.eyebrow}</p>
-          <h3 className="mt-3 font-serif text-[clamp(2.4rem,7vw,4.25rem)] font-bold uppercase leading-[0.98] tracking-tight">
+          <h3 className="mt-3 font-serif text-[clamp(2.1rem,6vw,3.75rem)] font-bold uppercase leading-[0.98] tracking-tight text-balance">
             {finale.title}
           </h3>
-          <p className="mt-3 text-sm font-extrabold uppercase tracking-[0.26em] text-gold-300 sm:text-base">
-            {finale.sub}
-          </p>
           <span
             aria-hidden
             className="mx-auto mt-5 block h-0.5 w-48 bg-linear-to-r from-transparent via-gold-400 to-transparent lg:mx-0 lg:from-gold-400 lg:via-gold-400/60"
           />
           <p className="mt-5 font-serif text-2xl font-semibold italic leading-snug text-gold-300 sm:text-3xl">
-            {finale.strap}
+            {finale.sub}
           </p>
         </div>
 
@@ -289,29 +303,23 @@ function Finale() {
           {finale.facts.map((fact) => {
             const Icon = FACT_ICONS[fact.icon];
             return (
-              <div
-                key={fact.label}
-                className={cn(
-                  "rounded-2xl border px-5 py-4",
-                  fact.pending
-                    ? "border-dashed border-ivory-50/25 bg-ivory-50/[0.03]"
-                    : "border-gold-300/40 bg-ivory-50/[0.08]",
-                )}
-              >
+              <div key={fact.label} className="rounded-2xl border border-gold-300/40 bg-ivory-50/[0.08] px-5 py-4">
                 <dt className={cn(LABEL, "flex items-center gap-2 text-gold-300")}>
                   <Icon aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
                   {fact.label}
                 </dt>
                 <dd className="mt-2">
-                  <span
-                    className={cn(
-                      "block text-lg font-bold leading-tight sm:text-xl",
-                      fact.pending && "text-ivory-50/70",
-                    )}
-                  >
-                    {fact.value}
-                  </span>
-                  <span className="mt-1 block text-sm leading-snug text-ivory-50/70">{fact.note}</span>
+                  <span className="block text-lg font-bold leading-tight sm:text-xl">{fact.value}</span>
+                  <span className="mt-1 block text-sm leading-snug text-ivory-50/75">{fact.note}</span>
+                  {fact.link && (
+                    <a
+                      href={fact.link.href}
+                      className="group mt-2 inline-flex min-h-8 items-center gap-1.5 text-sm font-bold text-gold-300 underline decoration-gold-300/40 underline-offset-4 hover:decoration-gold-300"
+                    >
+                      {fact.link.label}
+                      <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    </a>
+                  )}
                 </dd>
               </div>
             );
@@ -319,27 +327,112 @@ function Finale() {
         </dl>
       </div>
 
-      {/* Host and tagline */}
-      <div className="flex flex-col items-center gap-5 border-t border-gold-300/20 bg-forest-950/40 px-6 py-6 text-center sm:px-10 md:flex-row md:justify-between md:text-left lg:px-14">
-        <p className="flex items-center gap-4 text-left">
-          <span className="shrink-0 rounded-full bg-linear-to-br from-gold-200 via-gold-400 to-gold-600 p-0.5">
-            <Image
-              src={publicHref(finale.host.logo.file)}
-              alt={finale.host.logo.alt}
-              width={240}
-              height={240}
-              className="size-14 rounded-full bg-white"
-            />
+      {/* Live telecast and the invitation to parents */}
+      <div className="grid gap-4 border-t border-gold-300/20 bg-forest-950/40 px-6 py-6 sm:px-10 md:grid-cols-2 md:gap-8 lg:px-14">
+        <p className="flex items-center gap-4">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950">
+            <Tv aria-hidden className="size-6" />
           </span>
           <span>
-            <span className={cn(LABEL, "block text-gold-300")}>{finale.host.label}</span>
-            <span className="mt-0.5 block text-lg font-bold leading-tight">{finale.host.name}</span>
+            <span className={cn(LABEL, "block text-gold-300")}>{finale.live.label}</span>
+            <span className="mt-0.5 block text-base font-bold leading-snug sm:text-lg">{finale.live.text}</span>
           </span>
         </p>
-        <p className="font-serif text-xl font-semibold italic leading-snug text-balance text-gold-300 sm:text-2xl">
-          {finale.tagline}
+        <p className="flex items-center gap-4 md:justify-end">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-gold-300/50 text-gold-300">
+            <HeartHandshake aria-hidden className="size-6" />
+          </span>
+          <span className="font-serif text-xl font-semibold italic leading-snug text-gold-300 sm:text-2xl">
+            {finale.parents}
+          </span>
         </p>
       </div>
     </article>
+  );
+}
+
+/** Teams by lucky draw, then the four rounds. */
+function QuizFormat() {
+  return (
+    <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+      <Reveal className="flex">
+        <div className="flex w-full flex-col rounded-[2rem] border border-line bg-surface p-6 shadow-card sm:p-8">
+          <p className={cn(LABEL, "text-accent")}>{format.eyebrow}</p>
+          <h3 className="mt-1.5 font-serif text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-tight tracking-tight text-ink">
+            {format.title}
+          </h3>
+          <p className="mt-4 text-base leading-relaxed text-pretty text-muted sm:text-lg">{format.text}</p>
+          <dl className="mt-auto grid grid-cols-3 gap-2 pt-6 text-center sm:gap-3">
+            {format.rules.map((rule) => (
+              <div key={rule.label} className="flex flex-col-reverse justify-end rounded-2xl bg-bg-alt px-2 py-3 sm:py-4">
+                <dt className="mt-1 text-xs leading-snug text-muted sm:text-sm">{rule.label}</dt>
+                <dd className="font-serif text-4xl font-medium leading-none text-brand sm:text-5xl">{rule.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Reveal>
+
+      <ol className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+        {format.rounds.map((round, index) => {
+          const Icon = ROUND_ICONS[round.icon];
+          return (
+            <li key={round.title} className="flex">
+              <Reveal delay={(index % 2) * 0.08} className="flex w-full">
+                <div className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-surface p-5 transition-colors hover:border-gold-500 sm:p-6">
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-5 right-3 font-serif text-8xl font-medium italic leading-none text-brand/[0.06]"
+                  >
+                    {index + 1}
+                  </span>
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-gold-300 ring-1 ring-gold-400/60 transition-transform group-hover:-translate-y-0.5 dark:text-forest-950">
+                      <Icon aria-hidden className="size-6" strokeWidth={1.75} />
+                    </span>
+                    <span className={cn(LABEL, "text-accent")}>
+                      {format.roundLabel} {index + 1}
+                    </span>
+                  </span>
+                  <span className="relative mt-4 block font-serif text-2xl font-medium leading-tight tracking-tight text-ink">
+                    {round.title}
+                  </span>
+                  <span className="relative mt-1.5 block text-[0.9375rem] leading-relaxed text-muted">{round.text}</span>
+                </div>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+/** The published prizes on a gold band, with the terms link. */
+function Prizes() {
+  return (
+    <div className="rounded-[2rem] bg-linear-to-br from-gold-300 via-gold-400 to-gold-500 p-6 text-forest-950 shadow-card sm:p-8">
+      <div className="flex flex-col gap-5 md:flex-row md:items-center md:gap-8">
+        <p className="flex items-center gap-3 md:w-40 md:shrink-0 md:flex-col md:items-start md:gap-2">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-forest-950 text-gold-300">
+            <Trophy aria-hidden className="size-6" />
+          </span>
+          <span className="font-serif text-3xl font-medium leading-none">{prizes.label}</span>
+        </p>
+        <dl className="grid flex-1 gap-3 sm:grid-cols-3">
+          {prizes.items.map((item) => (
+            <div key={item.label} className="rounded-2xl bg-ivory-50/45 px-5 py-4">
+              <dt className={cn(LABEL, "text-forest-900")}>{item.label}</dt>
+              <dd className="mt-1 font-serif text-2xl font-semibold leading-tight sm:text-[1.75rem]">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p className="mt-4 text-center md:text-right">
+        <PrizeTermsLink className="min-h-11 px-1 text-sm text-forest-950 decoration-forest-950/50 hover:decoration-forest-950">
+          {prizes.terms}
+        </PrizeTermsLink>
+      </p>
+    </div>
   );
 }
