@@ -79,6 +79,8 @@ The hero is a slider: slide 1 is the Olympiad title and portrait, and the photo 
 
 **The 24 finalists.** `src/components/Finalists.tsx` lists the Grand Finale qualifiers by grade under the Levels funnel (`#finalists`), in alphabetical order with their branch. It reads them from the Level 2 results when the site is built, so the page carries only those 24 names. Its headings are in `finalists` in `src/content/site.ts`.
 
+**Links to a section.** Adding a section's id to the address opens the page at that section, for example `/#finalists`, `/#finale`, `/#prizes`, `/#syllabus`, `/#faq` or `/#gallery`. Any element with an id works. Such a visit skips the welcome poster and the milestone pop-up, so nothing covers the section. `src/components/SectionLink.tsx` brings the section to the top of the screen and keeps it there while the rest of the page loads, until the visitor scrolls. `/#result` still opens the result check, and an id that is not on the page gives an ordinary visit.
+
 **Contact.** The footer names the R&R Department as the contact (`footer.contact`). No personal names or phone numbers are shown anywhere on the site.
 
 **Syllabus and mock papers.** The PDFs live in `public/docs/Syllabus/` and `public/docs/model_papers/` (folder names are case-sensitive on the live server). They show in the "What to prepare" section, under the topics of the grade that is selected (`GradePapers` in `src/components/Papers.tsx`); the list is `papers` in `src/content/site.ts`. To replace a paper, keep its file name; to add a grade or a kind of paper, edit `papers`. Each paper has a View and a Download button: on desktop View opens the PDF in a pop-up, on phones and tablets it opens in a new tab. Links to the papers use `#papers`.

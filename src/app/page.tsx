@@ -15,6 +15,7 @@ import { Prizes } from "@/components/Prizes";
 import { Puzzles } from "@/components/Puzzles";
 import { Register } from "@/components/Register";
 import { Syllabus } from "@/components/Syllabus";
+import { SectionLink } from "@/components/SectionLink";
 import { ResultChecker } from "@/results/ResultChecker";
 
 export default function Home() {
@@ -40,6 +41,7 @@ export default function Home() {
       <FloatingActions />
       <MilestonePopup />
       <ResultChecker />
+      <SectionLink />
     </>
   );
 }

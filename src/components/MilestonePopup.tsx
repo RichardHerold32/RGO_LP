@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { hero, milestone } from "@/content/site";
 import { onPreloaderDone } from "@/lib/preloader";
+import { linkedSection } from "@/lib/sectionLink";
 import { cn, formatInr } from "@/lib/utils";
 import { RESULT_HASH } from "@/results";
 import { Emblem } from "./Logo";
@@ -28,18 +29,20 @@ async function celebrate() {
  * the dark theme alike, with a burst
  * of confetti. The card keeps its ivory look in both themes.
  * Close it with the buttons, the Escape key or a tap outside the card. It stays away when the
- * page is opened to check a result.
+ * page is opened to check a result or at a section (a link such as /#finalists).
  */
 export function MilestonePopup() {
   const [open, setOpen] = useState(false);
   const dismissRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    // Someone who followed a link to a section (e.g. /#finalists) came for that section.
+    const openedAtSection = linkedSection() !== null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const stopWaiting = onPreloaderDone(() => {
       timer = setTimeout(() => {
         // Someone who came to check a result (or already opened the check) is not interrupted.
-        if (window.location.hash === RESULT_HASH) return;
+        if (openedAtSection || window.location.hash === RESULT_HASH) return;
         setOpen(true);
         void celebrate();
       }, OPEN_DELAY_MS);

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { preloader } from "@/content/site";
 import { announcePreloaderDone, PRELOADER_EXIT_MS, PRELOADER_MAX_MS, PRELOADER_MS } from "@/lib/preloader";
 import { publicHref } from "@/lib/registerLink";
+import { linkedSection } from "@/lib/sectionLink";
 import { Emblem } from "./Logo";
 import { RichText } from "./ui/RichText";
 
@@ -45,8 +46,9 @@ export function Preloader() {
 
   useEffect(() => {
     const root = document.documentElement;
-    // Set before first paint by the script in layout.tsx, for visitors checking a result.
-    const skipped = root.dataset.preloader === "skip";
+    // Skipped for visitors checking a result (flag set before first paint by the script in
+    // layout.tsx) and for a link to a section such as /#finalists (hidden by CSS, see globals.css).
+    const skipped = root.dataset.preloader === "skip" || linkedSection() !== null;
     const previousOverflow = root.style.overflow;
     const timers: ReturnType<typeof setTimeout>[] = [];
     let frame = 0;

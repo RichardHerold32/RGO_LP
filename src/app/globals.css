@@ -258,6 +258,12 @@ body {
   display: none;
 }
 
+/* Opened at a section (a link such as /#finalists): no poster, the section shows straight away.
+   Preloader.tsx skips its timeline too, and SectionLink.tsx brings the section into place. */
+html:has(:target:not(#top, #main)) .preloader {
+  display: none;
+}
+
 .preloader-rise {
   animation: preloader-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--i, 0) * 70ms + 100ms);
